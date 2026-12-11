@@ -214,7 +214,11 @@ function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
     <section className="section" id="faq">
-      <div className="section-head"><span className="mono">{t(ui.faq.index)}</span><h2><SplitReveal text={t(ui.faq.title)} /></h2></div>
+      <div className="faq-wrap">
+      <div className="section-head faq-head"><span className="mono">{t(ui.faq.index)}</span><h2><SplitReveal text={t(ui.faq.title)} /></h2>
+        <FadeUp><p>{t(ui.faq.more)}</p></FadeUp>
+        <FadeUp><a href="#contact-form" className="btn ghost">{t(ui.nav.cta)} →</a></FadeUp>
+      </div>
       <div className="faq">
         {faqs.map((f, i) => (
           <div key={i} className={`faq-item${open === i ? ' open' : ''}`}>
@@ -230,6 +234,7 @@ function Faq() {
             </AnimatePresence>
           </div>
         ))}
+      </div>
       </div>
     </section>
   )
@@ -426,7 +431,6 @@ function Contact() {
         <SplitReveal text={t(ui.contact.l2)} className="serif" delay={0.15} />
       </h2>
       <div className="contact-links">
-        {profile.email && <Magnetic><a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a></Magnetic>}
         {profile.socials.map((s) => (
           <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
         ))}

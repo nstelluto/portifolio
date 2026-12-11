@@ -107,6 +107,7 @@ export const ui = {
   faq: {
     index: { pt: '(06) — Dúvidas', en: '(06) — FAQ', es: '(06) — Preguntas' },
     title: { pt: 'Perguntas frequentes', en: 'Frequently asked questions', es: 'Preguntas frecuentes' },
+    more: { pt: 'Não achou sua dúvida? Fale com a gente e respondemos rapidinho.', en: "Didn't find your question? Talk to us and we'll reply quickly.", es: '¿No encontraste tu duda? Escríbenos y respondemos enseguida.' },
   },
   band: {
     title: { pt: 'Tem uma ideia? A gente transforma em produto.', en: 'Got an idea? We turn it into a product.', es: '¿Tienes una idea? La convertimos en producto.' },
