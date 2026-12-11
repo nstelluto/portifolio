@@ -124,13 +124,6 @@ export const designProjects: DesignProject[] = [
     cover: 'covers/institucional.png',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
-  {
-    title: 'The Goonies',
-    category: 'Web Design · Webflow',
-    description: 'Site temático construído no Webflow, com narrativa em rolagem e direção de arte inspirada no filme.',
-    url: 'https://the-goonies.webflow.io/',
-    palette: ['#ff7a18', '#af002d'],
-  },
 ]
 
 export type CodeProject = {

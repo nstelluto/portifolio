@@ -99,7 +99,7 @@ function SectionHead({ index, title, kicker }: { index: string; title: string; k
 function DesignWork() {
   return (
     <section className="section" id="design">
-      <SectionHead index="(01) — Design" title="Projetos de UI/UX" kicker="Interfaces, sistemas e protótipos criados no Figma e no Webflow." />
+      <SectionHead index="(01) — Design" title="Projetos de UI/UX" kicker="Interfaces, sistemas e protótipos criados no Figma." />
       <div className="design-grid">
         {designProjects.map((p, i, a) => <DesignCard key={p.title} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
       </div>
