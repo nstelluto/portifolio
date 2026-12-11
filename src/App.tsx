@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Cursor from './components/Cursor'
 import Magnetic from './components/Magnetic'
 import DesignCard from './components/DesignCard'
+import Floating from './components/Floating'
 import { FadeUp, SplitReveal } from './components/Reveal'
 import { codeProjects, designProjects, profile } from './data/content'
 import { LangProvider, langs, ui, useLang } from './i18n'
@@ -306,6 +307,7 @@ function Site() {
           <Contact />
         </main>
       )}
+      {!loading && <Floating />}
     </>
   )
 }
