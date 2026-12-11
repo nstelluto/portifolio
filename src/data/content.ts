@@ -33,7 +33,7 @@ export const profile = {
     { pt: 'IA no design', en: 'AI-powered design', es: 'IA en el diseño' },
   ] as Text[],
   about: {
-    photo: 'nat.jpg',
+    photo: 'nat-2.jpg',
     headline: {
       pt: 'Transformo requisitos complexos de negócio em experiências limpas, modernas e escaláveis.',
       en: 'I turn complex business requirements into clean, modern and scalable experiences.',

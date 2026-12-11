@@ -353,3 +353,8 @@ a, button { cursor: pointer; }
 @media (max-width: 820px) { .footer { grid-template-columns: 1fr; justify-items: center; padding: 28px 0 104px; } .footer-logo, .footer-co, .footer-copy { justify-self: center; } }
 .footer { padding-right: 0; }
 @media (max-width: 820px) { .footer { padding-bottom: 32px; } }
+
+/* Foto nova em cores (combina com o roxo da marca) */
+.about-photo img { filter: none; }
+.about-photo:hover img { filter: saturate(1.08); }
+.chat-head img { filter: none; }
