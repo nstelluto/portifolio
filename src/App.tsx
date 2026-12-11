@@ -66,7 +66,7 @@ function Hero() {
           <FadeUp delay={0.7}>
             <div className="hero-ctas">
               <Magnetic><a href="#design" className="btn primary">Ver projetos ↓</a></Magnetic>
-              <Magnetic><a href={profile.links.github} target="_blank" rel="noreferrer" className="btn ghost">GitHub ↗</a></Magnetic>
+              <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Figma ↗</a></Magnetic>
             </div>
           </FadeUp>
         </div>
