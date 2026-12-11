@@ -29,6 +29,15 @@ export type DesignProject = {
 // Projetos da Figma Community (títulos e capas a completar)
 export const designProjects: DesignProject[] = [
   {
+    title: 'LP New WhatsApp',
+    category: 'Landing Page · UI Design',
+    year: '2022',
+    description: 'Redesign da landing page do WhatsApp com foco em segurança e simplicidade: hero com mockups em 3D, seções de grupos, mídia e criptografia, depoimentos e CTA de download.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/lp-whatsapp.png',
+    palette: ['#0f1a14', '#1f7a3a'],
+  },
+  {
     title: 'The Goonies',
     category: 'Web Design · Webflow',
     description: 'Site temático construído no Webflow, com narrativa em rolagem e direção de arte inspirada no filme.',
