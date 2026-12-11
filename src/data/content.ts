@@ -5,7 +5,7 @@ export const profile = {
   role: 'UI/UX Designer & Developer',
   tagline: 'Desenho interfaces que as pessoas entendem e construo o código que as faz funcionar.',
   location: 'Brasil',
-  email: 'tocapixelbead@gmail.com',
+  email: 'nataliastellutos@gmail.com',
   links: {
     github: 'https://github.com/nstelluto',
     figma: 'https://www.figma.com/@nstelluto',
