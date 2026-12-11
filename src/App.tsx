@@ -246,7 +246,7 @@ function DesignWork() {
     <section className="section" id="design">
       <SectionHead index={t(ui.design.index)} title={t(ui.design.title)} kicker={t(ui.design.kicker)} />
       <div className="design-grid">
-        {designProjects.map((p, i, a) => <DesignCard key={p.cover} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
+        {designProjects.map((p, i, a) => <DesignCard key={t(p.title)} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
       </div>
       <FadeUp className="center">
         <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">{t(ui.design.all)}</a></Magnetic>
@@ -330,17 +330,15 @@ function About() {
 
         <FadeUp className="b-foot" delay={0.1}>
           <div className="b-skillline">
-            <span className="b-label">{t(ui.about.skills)}</span>
+            <div className="b-skillside">
+              <span className="b-label">{t(ui.about.skills)}</span>
+              <Magnetic><a href={cvUrl(lang)} download className="btn primary">{t(ui.hero.cv)} ↓</a></Magnetic>
+            </div>
             <p>
               {profile.skills.map((sk, i) => (
                 <span key={t(sk)}><span className="sk">{t(sk)}</span>{i < profile.skills.length - 1 && <i aria-hidden>✦</i>}{' '}</span>
               ))}
             </p>
-          </div>
-          <div className="b-availline">
-            <span className="b-dot" aria-hidden />
-            <p>{t(profile.about.availability)}</p>
-            <Magnetic><a href={cvUrl(lang)} download className="btn primary">{t(ui.hero.cv)} ↓</a></Magnetic>
           </div>
         </FadeUp>
       </div>

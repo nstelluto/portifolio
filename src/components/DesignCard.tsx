@@ -32,7 +32,12 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
       onPointerLeave={() => { mx.set(0.5); my.set(0.5) }}
     >
       <div className="design-media" style={{ background: `linear-gradient(135deg, ${p.palette[0]}, ${p.palette[1]})` }}>
-        {p.cover ? (
+        {p.video ? (
+          <div className="design-browser">
+            <div className="mock-bar"><i /><i /><i /><span className="mock-url">{p.url.replace('https://', '')}</span></div>
+            <video src={p.video} poster={p.poster} autoPlay muted loop playsInline preload="metadata" aria-label={title} />
+          </div>
+        ) : p.cover ? (
           <img src={p.cover} alt={title} loading="lazy" />
         ) : (
           <div className="design-mock" aria-hidden>
