@@ -26,7 +26,7 @@ export type DesignProject = {
   palette: [string, string]
 }
 
-// TODO: substituir pelos projetos reais da Figma Community
+// Projetos da Figma Community (títulos e capas a completar)
 export const designProjects: DesignProject[] = [
   {
     title: 'The Goonies',
@@ -36,25 +36,100 @@ export const designProjects: DesignProject[] = [
     palette: ['#ff7a18', '#af002d'],
   },
   {
+    // TODO: título, categoria, descrição e capa reais
     title: 'Projeto Figma 01',
-    category: 'UI Design · App',
-    description: 'Placeholder: adicione aqui um projeto da sua página da Figma Community.',
-    url: 'https://www.figma.com/@nstelluto',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1131435303425137549',
     palette: ['#6a5cff', '#00d4ff'],
   },
   {
+    // TODO: título, categoria, descrição e capa reais
     title: 'Projeto Figma 02',
-    category: 'Design System',
-    description: 'Placeholder: adicione aqui um projeto da sua página da Figma Community.',
-    url: 'https://www.figma.com/@nstelluto',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640574035968848633',
     palette: ['#d4ff3f', '#1fb96b'],
   },
   {
+    // TODO: título, categoria, descrição e capa reais
     title: 'Projeto Figma 03',
-    category: 'Landing Page',
-    description: 'Placeholder: adicione aqui um projeto da sua página da Figma Community.',
-    url: 'https://www.figma.com/@nstelluto',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640576510470553348',
     palette: ['#ff5ca8', '#7b2ff7'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 04',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640581853630493482',
+    palette: ['#ffb800', '#ff4a1c'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 05',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640590858739048294',
+    palette: ['#00c2a8', '#0057ff'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 06',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640587588871143240',
+    palette: ['#f5f0e6', '#c9b8ff'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 07',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640596426513298319',
+    palette: ['#ff7a18', '#ffcc00'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 08',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640602432097754048',
+    palette: ['#2b2bff', '#ff5ca8'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 09',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640608892179089381',
+    palette: ['#12c2e9', '#c471ed'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 10',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640606741493367767',
+    palette: ['#a8ff78', '#78ffd6'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 11',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640605663611224014',
+    palette: ['#ff6b6b', '#556270'],
+  },
+  {
+    // TODO: título, categoria, descrição e capa reais
+    title: 'Projeto Figma 12',
+    category: 'UI/UX · Figma',
+    description: 'Projeto publicado na Figma Community.',
+    url: 'https://www.figma.com/community/file/1640613610056005645',
+    palette: ['#7f00ff', '#e100ff'],
   },
 ]
 
