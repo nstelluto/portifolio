@@ -52,7 +52,7 @@ function Hero() {
       </div>
       <motion.div className="hero-inner" style={{ y, scale, opacity }}>
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-          <span className="dot" /> Disponível para novos projetos
+          <span className="dot" /> Aberta a oportunidades remotas e internacionais
         </motion.p>
         <h1 className="hero-title">
           <SplitReveal text="Design que" />
@@ -155,19 +155,45 @@ function CodeWork() {
 
 function About() {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 40%'] })
-  const words = 'Sou designer de UI/UX e desenvolvedora. Transformo problemas em interfaces claras, prototipo no Figma, testo com pessoas reais e levo o resultado até o código, em React, React Native, Flutter ou Webflow.'.split(' ')
+  const photoRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
+  const { scrollYProgress: photoProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
+  const photoY = useTransform(photoProgress, [0, 1], ['-8%', '8%'])
+  const words = profile.about.headline.split(' ')
   return (
     <section className="section" id="about">
       <span className="mono">(03) — Sobre</span>
-      <div className="about-text" ref={ref}>
-        {words.map((w, i) => {
-          const start = i / words.length
-          return <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]}>{w}</Word>
-        })}
+      <div className="about-grid">
+        <motion.div
+          className="about-photo"
+          ref={photoRef}
+          initial={{ clipPath: 'inset(100% 0% 0% 0% round 28px)' }}
+          whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
+          viewport={{ once: true, margin: '-10% 0px' }}
+          transition={{ duration: 1.2, ease }}
+          data-cursor="Oi!"
+        >
+          <motion.img src={profile.about.photo} alt={`Foto de ${profile.name}`} style={{ y: photoY, scale: 1.18 }} />
+          <span className="about-badge"><span className="dot" /> {profile.role}</span>
+        </motion.div>
+        <div className="about-content">
+          <div className="about-text" ref={ref}>
+            {words.map((w, i) => {
+              const start = i / words.length
+              return <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]}>{w}</Word>
+            })}
+          </div>
+          <div className="about-paragraphs">
+            {profile.about.paragraphs.map((p, i) => <FadeUp key={i} delay={i * 0.08}><p>{p}</p></FadeUp>)}
+          </div>
+          <FadeUp className="about-skills">
+            {profile.skills.map((s) => <span key={s} className="skill">{s}</span>)}
+          </FadeUp>
+          <FadeUp><p className="about-available"><span className="dot" /> {profile.about.availability}</p></FadeUp>
+        </div>
       </div>
       <div className="stats">
-        {[['15+', 'repositórios'], ['UI · UX', 'Figma & Webflow'], ['Web + Mobile', 'React, RN, Flutter']].map(([a, b], i) => (
+        {profile.about.stats.map(([a, b], i) => (
           <FadeUp key={b} delay={i * 0.1} className="stat"><strong>{a}</strong><span>{b}</span></FadeUp>
         ))}
       </div>

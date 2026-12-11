@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Nat Stelluto',
-  role: 'UI/UX Designer & Developer',
+  role: 'UI/UX Designer & Front-end Developer',
   tagline: 'Desenho interfaces que as pessoas entendem e construo o código que as faz funcionar.',
   location: 'Brasil',
   email: 'nataliastellutos@gmail.com',
@@ -19,7 +19,22 @@ export const profile = {
     { label: 'Figma', url: 'https://www.figma.com/@nstelluto' },
     { label: 'GitHub', url: 'https://github.com/nstelluto' },
   ],
-  skills: ['UI Design', 'UX Research', 'Design Systems', 'Prototipagem', 'Figma', 'Webflow', 'React', 'React Native', 'Flutter', 'TypeScript', 'PHP', 'Motion Design'],
+  skills: ['UI Design', 'UX Research', 'Design Systems', 'Arquitetura de Informação', 'Wireframes', 'Prototipagem', 'Testes de Usabilidade', 'Acessibilidade', 'Figma', 'React', 'React Native', 'HTML5', 'CSS/SCSS', 'JavaScript', 'Git', 'IA no design'],
+  about: {
+    photo: 'nat.jpg',
+    headline: 'Transformo requisitos complexos de negócio em experiências limpas, modernas e escaláveis.',
+    paragraphs: [
+      'Sou UI/UX Designer e Desenvolvedora Front-end com mais de 6 anos de experiência criando produtos digitais intuitivos, centrados no usuário e acessíveis.',
+      'Atuo em todo o processo de design de produto: pesquisa com usuários, arquitetura de informação, wireframes, protótipos de alta fidelidade, testes de usabilidade e implementação no front-end.',
+      'Sou pós-graduada em UI/UX Design (Google) e formada em Sistemas para Internet. Gosto de trabalhar com times multidisciplinares para criar experiências que unem as necessidades das pessoas aos objetivos do negócio.',
+    ],
+    stats: [
+      ['6+', 'anos de experiência'],
+      ['Pós Google', 'UI/UX Design'],
+      ['Design + Code', 'do research ao front-end'],
+    ],
+    availability: 'Aberta a oportunidades remotas e internacionais em UI/UX, Product Design e Front-end.',
+  },
 }
 
 export type DesignProject = {
