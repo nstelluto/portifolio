@@ -6,8 +6,34 @@ import Magnetic from './components/Magnetic'
 import DesignCard from './components/DesignCard'
 import { FadeUp, SplitReveal } from './components/Reveal'
 import { codeProjects, designProjects, profile } from './data/content'
+import { LangProvider, langs, ui, useLang } from './i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
+
+function BrFlag({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size * 0.7} viewBox="0 0 20 14" aria-hidden className="flag">
+      <rect width="20" height="14" rx="2" fill="#009c3b" />
+      <path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00" />
+      <circle cx="10" cy="7" r="3.1" fill="#002776" />
+      <path d="M7 6.3c2-.6 4.2-.4 6 .7" stroke="#fff" strokeWidth=".6" fill="none" />
+    </svg>
+  )
+}
+
+function LangSwitch() {
+  const { lang, setLang } = useLang()
+  return (
+    <div className="lang" role="group" aria-label="Idioma / Language">
+      {langs.map((l) => (
+        <button key={l.code} className={lang === l.code ? 'on' : ''} onClick={() => setLang(l.code)} aria-pressed={lang === l.code} title={l.name}>
+          {lang === l.code && <motion.span layoutId="lang-bg" className="lang-bg" transition={{ type: 'spring', stiffness: 500, damping: 35 }} />}
+          <span>{l.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function Loader({ done }: { done: () => void }) {
   const [n, setN] = useState(0)
@@ -25,21 +51,26 @@ function Loader({ done }: { done: () => void }) {
 }
 
 function Nav() {
-  const links = [['Design', '#design'], ['Código', '#code'], ['Sobre', '#about'], ['Contato', '#contact']]
+  const { t } = useLang()
+  const links = [[t(ui.nav.design), '#design'], [t(ui.nav.code), '#code'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   return (
     <motion.header className="nav" initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
-      <a href="#top" className="logo">nat<em>.</em></a>
+      <a href="#top" className="logo"><span>nat<em>.</em></span><BrFlag size={20} /></a>
       <nav>
         {links.map(([l, h]) => (
           <a key={h} href={h} className="nav-link"><span data-text={l}>{l}</span></a>
         ))}
       </nav>
-      <a href="#contact" className="nav-cta">Vamos conversar</a>
+      <div className="nav-right">
+        <LangSwitch />
+        <a href="#contact" className="nav-cta">{t(ui.nav.cta)}</a>
+      </div>
     </motion.header>
   )
 }
 
 function Hero() {
+  const { t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
@@ -52,20 +83,20 @@ function Hero() {
       </div>
       <motion.div className="hero-inner" style={{ y, scale, opacity }}>
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-          <span className="dot" /> Aberta a oportunidades remotas e internacionais
+          <BrFlag /> {t(ui.hero.eyebrow)}
         </motion.p>
         <h1 className="hero-title">
-          <SplitReveal text="Design que" />
+          <SplitReveal text={t(ui.hero.l1)} />
           <br />
-          <SplitReveal text="ganha vida" className="serif" delay={0.15} />
+          <SplitReveal text={t(ui.hero.l2)} className="serif" delay={0.15} />
           <br />
-          <SplitReveal text="em código." delay={0.3} />
+          <SplitReveal text={t(ui.hero.l3)} delay={0.3} />
         </h1>
         <div className="hero-bottom">
-          <FadeUp delay={0.6}><p className="hero-sub">{profile.tagline}</p></FadeUp>
+          <FadeUp delay={0.6}><p className="hero-sub">{t(ui.hero.sub)}</p></FadeUp>
           <FadeUp delay={0.7}>
             <div className="hero-ctas">
-              <Magnetic><a href="#design" className="btn primary">Ver projetos ↓</a></Magnetic>
+              <Magnetic><a href="#design" className="btn primary">{t(ui.hero.see)}</a></Magnetic>
               <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Figma ↗</a></Magnetic>
             </div>
           </FadeUp>
@@ -76,11 +107,12 @@ function Hero() {
 }
 
 function Marquee() {
+  const { t } = useLang()
   const items = [...profile.skills, ...profile.skills]
   return (
     <div className="marquee" aria-hidden>
       <div className="marquee-track">
-        {items.map((s, i) => (<span key={i}>{s}<i>✦</i></span>))}
+        {items.map((s, i) => (<span key={i}>{t(s)}<i>✦</i></span>))}
       </div>
     </div>
   )
@@ -97,32 +129,35 @@ function SectionHead({ index, title, kicker }: { index: string; title: string; k
 }
 
 function DesignWork() {
+  const { t } = useLang()
   return (
     <section className="section" id="design">
-      <SectionHead index="(01) — Design" title="Projetos de UI/UX" kicker="Interfaces, sistemas e protótipos criados no Figma." />
+      <SectionHead index={t(ui.design.index)} title={t(ui.design.title)} kicker={t(ui.design.kicker)} />
       <div className="design-grid">
-        {designProjects.map((p, i, a) => <DesignCard key={p.title} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
+        {designProjects.map((p, i, a) => <DesignCard key={p.cover} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
       </div>
       <FadeUp className="center">
-        <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Ver tudo na Figma Community ↗</a></Magnetic>
+        <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">{t(ui.design.all)}</a></Magnetic>
       </FadeUp>
     </section>
   )
 }
 
 function CodeWork() {
+  const { t } = useLang()
+  const ALL = '__all'
   const [active, setActive] = useState<number | null>(null)
-  const stacks = ['Todos', ...Array.from(new Set(codeProjects.flatMap((p) => p.stack[0])))]
-  const [filter, setFilter] = useState('Todos')
-  const list = codeProjects.filter((p) => filter === 'Todos' || p.stack[0] === filter)
+  const stacks = [ALL, ...Array.from(new Set(codeProjects.flatMap((p) => p.stack[0])))]
+  const [filter, setFilter] = useState(ALL)
+  const list = codeProjects.filter((p) => filter === ALL || p.stack[0] === filter)
   return (
     <section className="section dark" id="code">
-      <SectionHead index="(02) — Código" title="Projetos de programação" kicker="Apps web e mobile que desenhei e desenvolvi de ponta a ponta." />
+      <SectionHead index={t(ui.code.index)} title={t(ui.code.title)} kicker={t(ui.code.kicker)} />
       <div className="filters">
         {stacks.map((s) => (
           <button key={s} className={`chip ${filter === s ? 'on' : ''}`} onClick={() => setFilter(s)}>
             {filter === s && <motion.span layoutId="chip-bg" className="chip-bg" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
-            <span>{s}</span>
+            <span>{s === ALL ? t(ui.code.all) : s}</span>
           </button>
         ))}
       </div>
@@ -130,7 +165,7 @@ function CodeWork() {
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <motion.li
-              key={p.name}
+              key={p.repo}
               layout
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: active === null || active === i ? 1 : 0.35, y: 0 }}
@@ -140,8 +175,8 @@ function CodeWork() {
             >
               <a href={p.repo} target="_blank" rel="noreferrer" data-cursor="Repo">
                 <span className="mono year">{p.year}</span>
-                <span className="code-name">{p.name}</span>
-                <span className="code-desc">{p.description}</span>
+                <span className="code-name">{t(p.name)}</span>
+                <span className="code-desc">{t(p.description)}</span>
                 <span className="code-stack">{p.stack.map((s) => <em key={s}>{s}</em>)}</span>
                 <span className="arrow">↗</span>
               </a>
@@ -154,15 +189,16 @@ function CodeWork() {
 }
 
 function About() {
+  const { t } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
   const { scrollYProgress: photoProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
   const photoY = useTransform(photoProgress, [0, 1], ['-8%', '8%'])
-  const words = profile.about.headline.split(' ')
+  const words = t(profile.about.headline).split(' ')
   return (
     <section className="section" id="about">
-      <span className="mono">(03) — Sobre</span>
+      <span className="mono">{t(ui.about.index)}</span>
       <div className="about-grid">
         <motion.div
           className="about-photo"
@@ -171,10 +207,10 @@ function About() {
           whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1.2, ease }}
-          data-cursor="Oi!"
+          data-cursor={t(ui.about.hi)}
         >
-          <motion.img src={profile.about.photo} alt={`Foto de ${profile.name}`} style={{ y: photoY, scale: 1.18 }} />
-          <span className="about-badge"><span className="dot" /> {profile.role}</span>
+          <motion.img src={profile.about.photo} alt={t(ui.about.photoAlt)} style={{ y: photoY, scale: 1.18 }} />
+          <span className="about-badge"><BrFlag /> {profile.role} · {t(ui.about.from)}</span>
         </motion.div>
         <div className="about-content">
           <div className="about-text" ref={ref}>
@@ -184,17 +220,17 @@ function About() {
             })}
           </div>
           <div className="about-paragraphs">
-            {profile.about.paragraphs.map((p, i) => <FadeUp key={i} delay={i * 0.08}><p>{p}</p></FadeUp>)}
+            {profile.about.paragraphs.map((p, i) => <FadeUp key={i} delay={i * 0.08}><p>{t(p)}</p></FadeUp>)}
           </div>
           <FadeUp className="about-skills">
-            {profile.skills.map((s) => <span key={s} className="skill">{s}</span>)}
+            {profile.skills.map((s) => <span key={t(s)} className="skill">{t(s)}</span>)}
           </FadeUp>
-          <FadeUp><p className="about-available"><span className="dot" /> {profile.about.availability}</p></FadeUp>
+          <FadeUp><p className="about-available"><BrFlag /> {t(profile.about.availability)}</p></FadeUp>
         </div>
       </div>
       <div className="stats">
         {profile.about.stats.map(([a, b], i) => (
-          <FadeUp key={b} delay={i * 0.1} className="stat"><strong>{a}</strong><span>{b}</span></FadeUp>
+          <FadeUp key={i} delay={i * 0.1} className="stat"><strong>{t(a)}</strong><span>{t(b)}</span></FadeUp>
         ))}
       </div>
     </section>
@@ -207,13 +243,14 @@ function Word({ children, progress, range }: { children: string; progress: Retur
 }
 
 function Contact() {
+  const { t } = useLang()
   return (
     <section className="contact" id="contact">
-      <span className="mono">(04) — Contato</span>
+      <span className="mono">{t(ui.contact.index)}</span>
       <h2 className="contact-title">
-        <SplitReveal text="Vamos criar" />
+        <SplitReveal text={t(ui.contact.l1)} />
         <br />
-        <SplitReveal text="algo incrível?" className="serif" delay={0.15} />
+        <SplitReveal text={t(ui.contact.l2)} className="serif" delay={0.15} />
       </h2>
       <div className="contact-links">
         {profile.email && <Magnetic><a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a></Magnetic>}
@@ -223,14 +260,15 @@ function Contact() {
       </div>
       <footer className="footer">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>{profile.location}</span>
-        <a href="#top">Voltar ao topo ↑</a>
+        <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
+        <a href="#top">{t(ui.contact.top)}</a>
       </footer>
     </section>
   )
 }
 
-export default function App() {
+function Site() {
+  const { lang } = useLang()
   const [loading, setLoading] = useState(true)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
@@ -259,7 +297,7 @@ export default function App() {
       <div className="grain" aria-hidden />
       <Nav />
       {!loading && (
-        <main>
+        <main key={lang}>
           <Hero />
           <Marquee />
           <DesignWork />
@@ -269,5 +307,13 @@ export default function App() {
         </main>
       )}
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <Site />
+    </LangProvider>
   )
 }

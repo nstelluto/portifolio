@@ -1,7 +1,10 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import type { DesignProject } from '../data/content'
+import { ui, useLang } from '../i18n'
 
 export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number; wide: boolean }) {
+  const { t } = useLang()
+  const title = t(p.title)
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
   const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 150, damping: 15 })
@@ -15,7 +18,7 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
       target="_blank"
       rel="noreferrer"
       className={`design-card ${wide ? 'wide' : ''}`}
-      data-cursor="Ver"
+      data-cursor={t(ui.design.view)}
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10% 0px' }}
@@ -30,12 +33,12 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
     >
       <div className="design-media" style={{ background: `linear-gradient(135deg, ${p.palette[0]}, ${p.palette[1]})` }}>
         {p.cover ? (
-          <img src={p.cover} alt={p.title} loading="lazy" />
+          <img src={p.cover} alt={title} loading="lazy" />
         ) : (
           <div className="design-mock" aria-hidden>
             <div className="mock-bar"><i /><i /><i /></div>
             <div className="mock-body">
-              <span className="mock-title">{p.title}</span>
+              <span className="mock-title">{title}</span>
               <span className="mock-line" />
               <span className="mock-line short" />
               <div className="mock-grid"><b /><b /><b /></div>
@@ -46,10 +49,10 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
       </div>
       <div className="design-meta">
         <div>
-          <h3>{p.title}</h3>
-          <p>{p.description}</p>
+          <h3>{title}</h3>
+          <p>{t(p.description)}</p>
         </div>
-        <span className="pill">{p.category}</span>
+        <span className="pill">{t(p.category)}</span>
       </div>
     </motion.a>
   )
