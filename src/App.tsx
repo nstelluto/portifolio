@@ -397,10 +397,31 @@ function ContactForm() {
     window.addEventListener('pick-service', onPick)
     return () => window.removeEventListener('pick-service', onPick)
   }, [])
-  const onSubmit = (e: React.FormEvent) => {
+  // Envio real pelo FormSubmit (grátis, sem servidor). O 1º envio manda um e-mail de ativação para a Nat.
+  const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const body = `${t(ui.contact.formHello)}\n\n${desc}\n\n${t(ui.contact.formReply)}: ${email}`
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(t(ui.contact.formSubject))}&body=${encodeURIComponent(body)}`
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          mensagem: desc,
+          _replyto: email,
+          _subject: `${t(ui.contact.formSubject)} — ${email}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && String(data.success) === 'true') {
+        setStatus('ok'); setEmail(''); setDesc('')
+      } else setStatus('error')
+    } catch {
+      setStatus('error')
+    }
   }
   const waText = encodeURIComponent(desc ? `${t(ui.contact.formHello)} ${desc}` : t(ui.contact.formHello))
   return (
@@ -412,7 +433,14 @@ function ContactForm() {
         <input id="cf-email" type="email" required placeholder={t(ui.contact.formEmail)} value={email} onChange={(e) => setEmail(e.target.value)} />
         <label className="sr-only" htmlFor="cf-desc">{t(ui.contact.formDesc)}</label>
         <textarea id="cf-desc" required rows={4} placeholder={t(ui.contact.formDesc)} value={desc} onChange={(e) => setDesc(e.target.value)} />
-        <button type="submit" className="cform-send">{t(ui.contact.formSend)}</button>
+        <button type="submit" className="cform-send" disabled={status === 'sending'}>{status === 'sending' ? t(ui.contact.formSending) : t(ui.contact.formSend)}</button>
+        <AnimatePresence>
+          {(status === 'ok' || status === 'error') && (
+            <motion.p key={status} role="status" className={`cform-msg ${status}`} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+              {status === 'ok' ? t(ui.contact.formOk) : t(ui.contact.formErr)}
+            </motion.p>
+          )}
+        </AnimatePresence>
         <div className="cform-or"><span>{t(ui.contact.formOr)}</span></div>
         <a className="cform-wa" href={`${profile.links.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer"><WaIcon /> {t(ui.contact.formWa)}</a>
       </form>

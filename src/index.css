@@ -358,3 +358,7 @@ a, button { cursor: pointer; }
 .about-photo img { filter: none; }
 .about-photo:hover img { filter: saturate(1.08); }
 .chat-head img { filter: none; }
+.cform-send:disabled { opacity: .7; cursor: progress; transform: none; }
+.cform-msg { margin: 0; padding: 12px 16px; border-radius: 14px; font-size: 14px; font-weight: 500; }
+.cform-msg.ok { background: rgba(212,255,63,.18); color: #fff; border: 1px solid rgba(212,255,63,.6); }
+.cform-msg.error { background: rgba(255,80,110,.16); color: #fff; border: 1px solid rgba(255,120,140,.6); }
