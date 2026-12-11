@@ -208,7 +208,6 @@ function About() {
           whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1.2, ease }}
-          data-cursor={t(ui.about.hi)}
         >
           <motion.img src={profile.about.photo} alt={t(ui.about.photoAlt)} style={{ y: photoY, scale: 1.18 }} />
           <span className="about-badge"><BrFlag /> {profile.role} · {t(ui.about.from)}</span>
