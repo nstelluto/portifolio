@@ -1,4 +1,4 @@
-# Portfólio — Nat Stelluto
+# Portfólio — Stelluto Design
 
 Portfólio de UI/UX Design e Programação. React + TypeScript + Vite, com animações em Framer Motion e rolagem suave com Lenis.
 

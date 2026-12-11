@@ -1,4 +1,5 @@
 import { motion, useScroll, useSpring, useTransform, AnimatePresence } from 'framer-motion'
+import { LogoMark, Wordmark } from './components/Logo'
 import Lenis from 'lenis'
 import { useEffect, useRef, useState } from 'react'
 import Cursor from './components/Cursor'
@@ -45,7 +46,7 @@ function Loader({ done }: { done: () => void }) {
   useEffect(() => { if (n === 100) setTimeout(done, 250) }, [n, done])
   return (
     <motion.div className="loader" exit={{ y: '-100%' }} transition={{ duration: 0.9, ease }}>
-      <span className="loader-name">{profile.name}</span>
+      <span className="loader-name"><LogoMark size={56} /> {profile.name}</span>
       <span className="loader-count">{n}%</span>
     </motion.div>
   )
@@ -56,7 +57,7 @@ function Nav() {
   const links = [[t(ui.nav.design), '#design'], [t(ui.nav.code), '#code'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   return (
     <motion.header className="nav" initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
-      <a href="#top" className="logo"><span>nat<em>.</em></span><BrFlag size={20} /></a>
+      <a href="#top" className="logo" aria-label="Stelluto Design"><LogoMark /><Wordmark /><BrFlag size={18} /></a>
       <nav>
         {links.map(([l, h]) => (
           <a key={h} href={h} className="nav-link"><span data-text={l}>{l}</span></a>

@@ -3,7 +3,7 @@
 import type { T, Text } from '../i18n'
 
 export const profile = {
-  name: 'Nat Stelluto',
+  name: 'Stelluto Design',
   role: 'UI/UX Designer & Front-end Developer',
   email: 'nataliastellutos@gmail.com',
   links: {
