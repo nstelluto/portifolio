@@ -74,6 +74,7 @@ export const ui = {
     photoAlt: { pt: 'Foto de Nat Stelluto', en: 'Photo of Nat Stelluto', es: 'Foto de Nat Stelluto' },
     hi: { pt: 'Oi!', en: 'Hi!', es: '¡Hola!' },
     from: { pt: 'Brasil', en: 'Brazil', es: 'Brasil' },
+    skills: { pt: 'Ferramentas e habilidades', en: 'Tools & skills', es: 'Herramientas y habilidades' },
   },
   contact: {
     index: { pt: '(07) — Contato', en: '(07) — Contact', es: '(07) — Contacto' },

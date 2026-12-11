@@ -302,53 +302,44 @@ function CodeWork() {
 
 function About() {
   const { t, lang } = useLang()
-  const ref = useRef<HTMLDivElement>(null)
-  const photoRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
-  const { scrollYProgress: photoProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
-  const photoY = useTransform(photoProgress, [0, 1], ['-8%', '8%'])
-  const words = t(profile.about.headline).split(' ')
+  const [p1, , p3] = profile.about.paragraphs
   return (
     <section className="section" id="about">
-      <span className="mono">{t(ui.about.index)}</span>
-      <div className="about-grid">
-        <div className="about-side">
-        <motion.div
-          className="about-photo"
-          ref={photoRef}
-          initial={{ clipPath: 'inset(100% 0% 0% 0% round 28px)' }}
-          whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ duration: 1.2, ease }}
-        >
-          <motion.img src={profile.about.photo} alt={t(ui.about.photoAlt)} style={{ y: photoY, scale: 1.12 }} />
-        </motion.div>
-          <p className="about-caption"><strong>Natalia Stelluto</strong><span><BrFlag /> {profile.role} · {t(ui.about.from)}</span></p>
-        </div>
-        <div className="about-content">
-          <div className="about-text" ref={ref}>
-            {words.map((w, i) => {
-              const start = i / words.length
-              return <Word key={i} progress={scrollYProgress} range={[start, start + 1 / words.length]}>{w}</Word>
-            })}
+      <div className="bento">
+        <FadeUp className="b-card b-photo">
+          <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+          <div className="b-photo-cap">
+            <strong>Natalia Stelluto</strong>
+            <span><BrFlag /> {profile.role}</span>
           </div>
-          <div className="about-paragraphs">
-            {profile.about.paragraphs.map((p, i) => <FadeUp key={i} delay={i * 0.08}><p>{t(p)}</p></FadeUp>)}
-          </div>
-          <FadeUp className="about-skills">
-            {profile.skills.map((s) => <span key={t(s)} className="skill">{t(s)}</span>)}
-          </FadeUp>
-          <FadeUp><p className="about-available"><BrFlag /> {t(profile.about.availability)}</p></FadeUp>
-          <FadeUp><a href={cvUrl(lang)} download className="btn primary about-cv">{t(ui.hero.cv)} ↓</a></FadeUp>
-        </div>
-      </div>
-      <div className="stats">
+        </FadeUp>
+
+        <FadeUp className="b-card b-intro" delay={0.05}>
+          <span className="mono">{t(ui.about.index)}</span>
+          <h2>{t(profile.about.headline)}</h2>
+          <p>{t(p1)}</p>
+          <p>{t(p3)}</p>
+        </FadeUp>
+
         {profile.about.stats.map((st, i) => (
-          <FadeUp key={i} delay={i * 0.12} className="stat">
+          <FadeUp key={i} delay={0.1 + i * 0.08} className={`b-card b-stat b-stat-${i}`}>
             <strong><span className="stat-plus">+</span><CountUp to={st.value} />{st.suffix}</strong>
             <span>{t(st.label)}</span>
           </FadeUp>
         ))}
+
+        <FadeUp className="b-card b-skills" delay={0.1}>
+          <span className="b-label">{t(ui.about.skills)}</span>
+          <div className="about-skills">
+            {profile.skills.map((sk) => <span key={t(sk)} className="skill">{t(sk)}</span>)}
+          </div>
+        </FadeUp>
+
+        <FadeUp className="b-card b-avail" delay={0.15}>
+          <span className="b-dot" aria-hidden />
+          <p>{t(profile.about.availability)}</p>
+          <a href={cvUrl(lang)} download className="btn primary">{t(ui.hero.cv)} ↓</a>
+        </FadeUp>
       </div>
     </section>
   )
@@ -375,11 +366,6 @@ function CountUp({ to }: { to: number }) {
     return () => io.disconnect()
   }, [to])
   return <span ref={ref}>{n}</span>
-}
-
-function Word({ children, progress, range }: { children: string; progress: ReturnType<typeof useScroll>['scrollYProgress']; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.15, 1])
-  return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
 function WaIcon() {
