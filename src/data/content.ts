@@ -240,3 +240,65 @@ export const codeProjects: CodeProject[] = [
     en: 'E-commerce built in PHP.',
     es: 'E-commerce desarrollado en PHP.' } },
 ]
+
+
+// ✏️ Serviços oferecidos
+export const services: { icon: string; title: Text; desc: Text; items: Text[] }[] = [
+  {
+    icon: '◐',
+    title: { pt: 'Sites e landing pages', en: 'Websites & landing pages', es: 'Sitios y landing pages' },
+    desc: { pt: 'Páginas rápidas e bonitas, pensadas para transformar visitantes em clientes.', en: 'Fast, beautiful pages built to turn visitors into customers.', es: 'Páginas rápidas y bonitas, pensadas para convertir visitantes en clientes.' },
+    items: [
+      { pt: 'Layout responsivo', en: 'Responsive layout', es: 'Diseño responsivo' },
+      { pt: 'Textos e chamadas que vendem', en: 'Copy and calls to action that sell', es: 'Textos y llamadas que venden' },
+      { pt: 'Site publicado e pronto para o Google', en: 'Live site, ready for Google', es: 'Sitio publicado y listo para Google' },
+    ],
+  },
+  {
+    icon: '▣',
+    title: { pt: 'Apps e produtos digitais', en: 'Apps & digital products', es: 'Apps y productos digitales' },
+    desc: { pt: 'UI/UX completo para apps, plataformas e dashboards que as pessoas sabem usar.', en: 'End-to-end UI/UX for apps, platforms and dashboards people know how to use.', es: 'UI/UX completo para apps, plataformas y dashboards que las personas saben usar.' },
+    items: [
+      { pt: 'Pesquisa e fluxos', en: 'Research and user flows', es: 'Investigación y flujos' },
+      { pt: 'Wireframes e protótipo navegável', en: 'Wireframes and clickable prototype', es: 'Wireframes y prototipo navegable' },
+      { pt: 'Testes de usabilidade', en: 'Usability testing', es: 'Pruebas de usabilidad' },
+    ],
+  },
+  {
+    icon: '◇',
+    title: { pt: 'Design systems', en: 'Design systems', es: 'Design systems' },
+    desc: { pt: 'Uma biblioteca organizada no Figma para seu time criar mais rápido e com consistência.', en: 'An organized Figma library so your team ships faster and more consistently.', es: 'Una biblioteca organizada en Figma para que tu equipo cree más rápido y con consistencia.' },
+    items: [
+      { pt: 'Componentes e variações', en: 'Components and variants', es: 'Componentes y variantes' },
+      { pt: 'Cores, tipografia e tokens', en: 'Colors, typography and tokens', es: 'Colores, tipografía y tokens' },
+      { pt: 'Documentação para o time', en: 'Documentation for your team', es: 'Documentación para el equipo' },
+    ],
+  },
+  {
+    icon: '</>',
+    title: { pt: 'Desenvolvimento front-end', en: 'Front-end development', es: 'Desarrollo front-end' },
+    desc: { pt: 'Transformamos o design em código limpo, acessível e fácil de manter.', en: 'We turn the design into clean, accessible, maintainable code.', es: 'Convertimos el diseño en código limpio, accesible y fácil de mantener.' },
+    items: [
+      { pt: 'React, Svelte e TypeScript', en: 'React, Svelte and TypeScript', es: 'React, Svelte y TypeScript' },
+      { pt: 'Animações e interações', en: 'Animations and interactions', es: 'Animaciones e interacciones' },
+      { pt: 'Publicação e manutenção', en: 'Deployment and maintenance', es: 'Publicación y mantenimiento' },
+    ],
+  },
+]
+
+// ✏️ Etapas do processo
+export const processSteps: { title: Text; desc: Text }[] = [
+  { title: { pt: 'Conversa', en: 'Discovery call', es: 'Conversación' }, desc: { pt: 'Entendemos seu negócio, seu público e o que você quer alcançar.', en: 'We learn about your business, your audience and your goals.', es: 'Entendemos tu negocio, tu público y lo que quieres lograr.' } },
+  { title: { pt: 'Proposta', en: 'Proposal', es: 'Propuesta' }, desc: { pt: 'Você recebe escopo, prazo e valor claros, sem surpresas.', en: 'You get a clear scope, timeline and price. No surprises.', es: 'Recibes alcance, plazo y precio claros, sin sorpresas.' } },
+  { title: { pt: 'Design', en: 'Design', es: 'Diseño' }, desc: { pt: 'Criamos as telas e o protótipo. Você testa, comenta e aprova.', en: 'We design the screens and prototype. You test, comment and approve.', es: 'Creamos las pantallas y el prototipo. Pruebas, comentas y apruebas.' } },
+  { title: { pt: 'Entrega', en: 'Launch', es: 'Entrega' }, desc: { pt: 'Entregamos os arquivos ou o site no ar, com suporte depois do lançamento.', en: 'We hand over the files or the live site, with support after launch.', es: 'Entregamos los archivos o el sitio en línea, con soporte después del lanzamiento.' } },
+]
+
+// ✏️ Perguntas frequentes
+export const faqs: { q: Text; a: Text }[] = [
+  { q: { pt: 'Quanto custa um projeto?', en: 'How much does a project cost?', es: '¿Cuánto cuesta un proyecto?' }, a: { pt: 'Cada projeto tem um orçamento sob medida, de acordo com o escopo. Conte o que você precisa no formulário e enviamos uma proposta sem compromisso.', en: 'Every project gets a tailored quote based on scope. Tell us what you need in the form and we will send a no-obligation proposal.', es: 'Cada proyecto tiene un presupuesto a medida según el alcance. Cuéntanos qué necesitas en el formulario y enviamos una propuesta sin compromiso.' } },
+  { q: { pt: 'Quanto tempo leva?', en: 'How long does it take?', es: '¿Cuánto tiempo lleva?' }, a: { pt: 'Uma landing page costuma levar de 1 a 3 semanas. Apps e design systems variam com o tamanho do projeto. O prazo exato vai na proposta.', en: 'A landing page usually takes 1 to 3 weeks. Apps and design systems depend on size. The exact timeline is in the proposal.', es: 'Una landing page suele llevar de 1 a 3 semanas. Apps y design systems varían según el tamaño. El plazo exacto va en la propuesta.' } },
+  { q: { pt: 'Vocês atendem fora do Brasil?', en: 'Do you work with clients outside Brazil?', es: '¿Atienden fuera de Brasil?' }, a: { pt: 'Sim. Trabalhamos de forma remota, em português, inglês ou espanhol, no horário de Brasília (UTC−3).', en: 'Yes. We work remotely in Portuguese, English or Spanish, on Brasília time (UTC−3).', es: 'Sí. Trabajamos de forma remota, en portugués, inglés o español, en horario de Brasilia (UTC−3).' } },
+  { q: { pt: 'Vocês também desenvolvem, ou só fazem o design?', en: 'Do you also build it, or only design?', es: '¿También desarrollan o solo diseñan?' }, a: { pt: 'Os dois. Podemos entregar só o design no Figma ou o site e o app prontos e publicados.', en: 'Both. We can deliver just the Figma design, or the finished site or app, live.', es: 'Las dos cosas. Podemos entregar solo el diseño en Figma o el sitio y la app listos y publicados.' } },
+  { q: { pt: 'E depois que o projeto termina?', en: 'What happens after launch?', es: '¿Y después de terminar el proyecto?' }, a: { pt: 'Você recebe todos os arquivos e acessos. Se quiser, seguimos com ajustes e manutenção.', en: 'You get all files and access. If you like, we continue with updates and maintenance.', es: 'Recibes todos los archivos y accesos. Si quieres, seguimos con ajustes y mantenimiento.' } },
+]

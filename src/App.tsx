@@ -10,7 +10,7 @@ import Magnetic from './components/Magnetic'
 import DesignCard from './components/DesignCard'
 import Floating from './components/Floating'
 import { FadeUp, SplitReveal } from './components/Reveal'
-import { codeProjects, designProjects, profile } from './data/content'
+import { codeProjects, designProjects, faqs, processSteps, profile, services } from './data/content'
 import { LangProvider, langs, ui, useLang } from './i18n'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -57,11 +57,11 @@ function Loader({ done }: { done: () => void }) {
 
 function Nav() {
   const { t } = useLang()
-  const links = [[t(ui.nav.design), '#design'], [t(ui.nav.code), '#code'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
+  const links = [[t(ui.nav.services), '#services'], [t(ui.nav.design), '#design'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   const [active, setActive] = useState('')
   useEffect(() => {
     // Destaca no menu a seção que ocupa a linha a 40% da altura da tela
-    const ids = ['design', 'code', 'about', 'contact']
+    const ids = ['services', 'design', 'about', 'contact']
     const onScroll = () => {
       const line = window.innerHeight * 0.4
       let cur = ''
@@ -97,7 +97,7 @@ function Nav() {
 }
 
 function Hero() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
@@ -123,9 +123,8 @@ function Hero() {
           <FadeUp delay={0.6}><p className="hero-sub">{t(ui.hero.sub)}</p></FadeUp>
           <FadeUp delay={0.7}>
             <div className="hero-ctas">
-              <Magnetic><a href="#design" className="btn primary">{t(ui.hero.see)}</a></Magnetic>
-              <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Figma ↗</a></Magnetic>
-              <Magnetic><a href={cvUrl(lang)} download className="btn ghost">{t(ui.hero.cv)} ↓</a></Magnetic>
+              <Magnetic><a href="#contact-form" className="btn primary">{t(ui.hero.start)}</a></Magnetic>
+              <Magnetic><a href="#design" className="btn ghost">{t(ui.hero.see)}</a></Magnetic>
             </div>
           </FadeUp>
         </div>
@@ -153,6 +152,86 @@ function SectionHead({ index, title, kicker }: { index: string; title: string; k
       <h2><SplitReveal text={title} /></h2>
       <FadeUp><p>{kicker}</p></FadeUp>
     </div>
+  )
+}
+
+function Services() {
+  const { t } = useLang()
+  return (
+    <section className="section" id="services">
+      <SectionHead index={t(ui.services.index)} title={t(ui.services.title)} kicker={t(ui.services.kicker)} />
+      <div className="svc-grid">
+        {services.map((sv, i) => (
+          <FadeUp key={i} delay={i * 0.08} className="svc">
+            <span className="svc-icon" aria-hidden>{sv.icon}</span>
+            <h3>{t(sv.title)}</h3>
+            <p>{t(sv.desc)}</p>
+            <ul>{sv.items.map((it, j) => <li key={j}>{t(it)}</li>)}</ul>
+            <a href="#contact-form" className="svc-cta" data-service={t(sv.title)}
+              onClick={() => window.dispatchEvent(new CustomEvent('pick-service', { detail: t(sv.title) }))}>{t(ui.services.want)}</a>
+          </FadeUp>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Process() {
+  const { t } = useLang()
+  return (
+    <section className="section process" id="process">
+      <SectionHead index={t(ui.process.index)} title={t(ui.process.title)} kicker={t(ui.process.kicker)} />
+      <ol className="steps">
+        {processSteps.map((st, i) => (
+          <FadeUp key={i} delay={i * 0.1} className="step">
+            <span className="step-n">0{i + 1}</span>
+            <h3>{t(st.title)}</h3>
+            <p>{t(st.desc)}</p>
+          </FadeUp>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function CtaBand() {
+  const { t } = useLang()
+  return (
+    <section className="cta-band">
+      <FadeUp>
+        <h2>{t(ui.band.title)}</h2>
+        <div className="cta-band-btns">
+          <Magnetic><a href="#contact-form" className="btn primary">{t(ui.hero.start)}</a></Magnetic>
+          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn ghost"><WaIcon /> WhatsApp</a></Magnetic>
+        </div>
+      </FadeUp>
+    </section>
+  )
+}
+
+function Faq() {
+  const { t } = useLang()
+  const [open, setOpen] = useState<number | null>(0)
+  return (
+    <section className="section" id="faq">
+      <div className="section-head"><span className="mono">{t(ui.faq.index)}</span><h2><SplitReveal text={t(ui.faq.title)} /></h2></div>
+      <div className="faq">
+        {faqs.map((f, i) => (
+          <div key={i} className={`faq-item${open === i ? ' open' : ''}`}>
+            <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
+              <span>{t(f.q)}</span><i aria-hidden>{open === i ? '−' : '+'}</i>
+            </button>
+            <AnimatePresence initial={false}>
+              {open === i && (
+                <motion.div className="faq-a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease }}>
+                  <p>{t(f.a)}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -308,6 +387,11 @@ function ContactForm() {
   const { t } = useLang()
   const [email, setEmail] = useState('')
   const [desc, setDesc] = useState('')
+  useEffect(() => {
+    const onPick = (e: Event) => setDesc((d) => d || `${(e as CustomEvent<string>).detail}: `)
+    window.addEventListener('pick-service', onPick)
+    return () => window.removeEventListener('pick-service', onPick)
+  }, [])
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const body = `${t(ui.contact.formHello)}\n\n${desc}\n\n${t(ui.contact.formReply)}: ${email}`
@@ -316,7 +400,7 @@ function ContactForm() {
   const waText = encodeURIComponent(desc ? `${t(ui.contact.formHello)} ${desc}` : t(ui.contact.formHello))
   return (
     <FadeUp>
-      <form className="cform" onSubmit={onSubmit}>
+      <form className="cform" id="contact-form" onSubmit={onSubmit}>
         <h3 className="cform-title">{t(ui.contact.formTitle)}</h3>
         <p className="cform-sub">{t(ui.contact.formSub)}</p>
         <label className="sr-only" htmlFor="cf-email">{t(ui.contact.formEmail)}</label>
@@ -349,9 +433,12 @@ function Contact() {
       </div>
       <ContactForm />
       <footer className="footer">
-        <span>© {new Date().getFullYear()} {profile.name} · CNPJ {profile.cnpj}</span>
-        <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
-        <a href="#top">{t(ui.contact.top)}</a>
+        <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} /><Wordmark /></a>
+        <div className="footer-co">
+          <strong>{profile.name} · CNPJ {profile.cnpj}</strong>
+          <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
+        </div>
+        <span className="footer-copy">© {new Date().getFullYear()} {profile.name}. {t(ui.contact.rights)}</span>
       </footer>
     </section>
   )
@@ -390,9 +477,13 @@ function Site() {
         <main key={lang}>
           <Hero />
           <Marquee />
+          <Services />
+          <Process />
           <DesignWork />
           <CodeWork />
+          <CtaBand />
           <About />
+          <Faq />
           <Contact />
         </main>
       )}
