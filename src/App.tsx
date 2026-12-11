@@ -312,6 +312,7 @@ function About() {
     <section className="section" id="about">
       <span className="mono">{t(ui.about.index)}</span>
       <div className="about-grid">
+        <div className="about-side">
         <motion.div
           className="about-photo"
           ref={photoRef}
@@ -320,9 +321,10 @@ function About() {
           viewport={{ once: true, margin: '-10% 0px' }}
           transition={{ duration: 1.2, ease }}
         >
-          <motion.img src={profile.about.photo} alt={t(ui.about.photoAlt)} style={{ y: photoY, scale: 1.18 }} />
-          <span className="about-badge"><BrFlag /> {profile.role} · {t(ui.about.from)}</span>
+          <motion.img src={profile.about.photo} alt={t(ui.about.photoAlt)} style={{ y: photoY, scale: 1.12 }} />
         </motion.div>
+          <p className="about-caption"><strong>Natalia Stelluto</strong><span><BrFlag /> {profile.role} · {t(ui.about.from)}</span></p>
+        </div>
         <div className="about-content">
           <div className="about-text" ref={ref}>
             {words.map((w, i) => {
