@@ -69,7 +69,7 @@ function Nav() {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= line) cur = id
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact'
+      if (window.scrollY > 200 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact'
       setActive(cur)
     }
     onScroll()
@@ -83,7 +83,7 @@ function Nav() {
       <nav>
         {links.map(([l, h]) => (
           <a key={h} href={h} className={`nav-link${active === h.slice(1) ? ' active' : ''}`} aria-current={active === h.slice(1) ? 'true' : undefined}>
-            {active === h.slice(1) && <motion.span layoutId="nav-active" className="nav-active-bg" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            {active === h.slice(1) && <motion.span layoutId="nav-active" className="nav-underline" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
             <span data-text={l}>{l}</span>
           </a>
         ))}
