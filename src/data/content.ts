@@ -9,8 +9,16 @@ export const profile = {
   links: {
     github: 'https://github.com/nstelluto',
     figma: 'https://www.figma.com/@nstelluto',
-    linkedin: '', // ex.: 'https://www.linkedin.com/in/...'
+    linkedin: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/',
   },
+  socials: [
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/' },
+    { label: 'Behance', url: 'https://www.behance.net/nataliastelluto1' },
+    { label: 'Dribbble', url: 'https://dribbble.com/nstelluto' },
+    { label: 'Instagram', url: 'https://www.instagram.com/stelluto.design/' },
+    { label: 'Figma', url: 'https://www.figma.com/@nstelluto' },
+    { label: 'GitHub', url: 'https://github.com/nstelluto' },
+  ],
   skills: ['UI Design', 'UX Research', 'Design Systems', 'Prototipagem', 'Figma', 'Webflow', 'React', 'React Native', 'Flutter', 'TypeScript', 'PHP', 'Motion Design'],
 }
 

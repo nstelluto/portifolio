@@ -191,9 +191,9 @@ function Contact() {
       </h2>
       <div className="contact-links">
         {profile.email && <Magnetic><a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a></Magnetic>}
-        <Magnetic><a className="btn ghost" href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a></Magnetic>
-        <Magnetic><a className="btn ghost" href={profile.links.figma} target="_blank" rel="noreferrer">Figma ↗</a></Magnetic>
-        {profile.links.linkedin && <Magnetic><a className="btn ghost" href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></Magnetic>}
+        {profile.socials.map((s) => (
+          <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
+        ))}
       </div>
       <footer className="footer">
         <span>© {new Date().getFullYear()} {profile.name}</span>
