@@ -276,3 +276,11 @@ a, button { cursor: pointer; }
 .contact .cform input, .contact .cform textarea { background: rgba(20,9,31,.28); border-color: rgba(255,255,255,.4); }
 .contact .cform input::placeholder, .contact .cform textarea::placeholder { color: rgba(255,255,255,.72); }
 .contact .cform-wa { border-color: rgba(255,255,255,.6); }
+
+/* Seção ativa no menu */
+.nav-link { position: relative; }
+.nav-link > span[data-text] { position: relative; z-index: 1; }
+.nav-link .nav-active-bg { position: absolute; inset: -7px -12px; border-radius: 999px; background: rgba(212,255,63,.14); box-shadow: inset 0 0 0 1px rgba(212,255,63,.35); z-index: 0; }
+.nav-link.active span[data-text] { color: var(--accent); }
+.nav-link.active span[data-text]::after { color: var(--accent); }
+.nav-link.active:hover span[data-text] { color: transparent; }

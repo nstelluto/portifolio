@@ -58,12 +58,34 @@ function Loader({ done }: { done: () => void }) {
 function Nav() {
   const { t } = useLang()
   const links = [[t(ui.nav.design), '#design'], [t(ui.nav.code), '#code'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    // Destaca no menu a seção que ocupa a linha a 40% da altura da tela
+    const ids = ['design', 'code', 'about', 'contact']
+    const onScroll = () => {
+      const line = window.innerHeight * 0.4
+      let cur = ''
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) cur = id
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact'
+      setActive(cur)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+  }, [])
   return (
     <motion.header className="nav" initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
       <a href="#top" className="logo" aria-label="Stelluto Design"><LogoMark /><Wordmark /></a>
       <nav>
         {links.map(([l, h]) => (
-          <a key={h} href={h} className="nav-link"><span data-text={l}>{l}</span></a>
+          <a key={h} href={h} className={`nav-link${active === h.slice(1) ? ' active' : ''}`} aria-current={active === h.slice(1) ? 'true' : undefined}>
+            {active === h.slice(1) && <motion.span layoutId="nav-active" className="nav-active-bg" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            <span data-text={l}>{l}</span>
+          </a>
         ))}
       </nav>
       <div className="nav-right">
