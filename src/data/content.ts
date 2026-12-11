@@ -33,7 +33,7 @@ export const designProjects: DesignProject[] = [
     category: 'Landing Page · UI Design',
     description: 'Redesign da landing page do WhatsApp com foco em segurança e simplicidade: hero com mockups, seções de grupos, mídia e criptografia, depoimentos e CTA de download.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/lp-whatsapp.png',
+    cover: 'covers/lp-whatsapp.jpg',
     palette: ['#0f1a14', '#1f7a3a'],
   },
   {
@@ -41,7 +41,7 @@ export const designProjects: DesignProject[] = [
     category: 'App Mobile · UI/UX',
     description: 'Aplicativo mobile para gestão de abastecimento de frotas, com identidade visual, biblioteca de assets e interfaces mobile.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/amfrota.png',
+    cover: 'covers/amfrota.jpg',
     palette: ['#ffffff', '#ffd5d5'],
   },
   {
@@ -49,7 +49,7 @@ export const designProjects: DesignProject[] = [
     category: 'Website · Landing Page',
     description: 'Website para a eGames, do wireframe à interface final, com versões desktop e mobile.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/egames.png',
+    cover: 'covers/egames.jpg',
     palette: ['#1a1033', '#3a1f6b'],
   },
   {
@@ -57,7 +57,7 @@ export const designProjects: DesignProject[] = [
     category: 'Redesign · Web App',
     description: 'Redesign da plataforma B2BTradeCenter com as mudanças para FDA, comparando o layout antigo com a nova interface.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/b2btradecenter.png',
+    cover: 'covers/b2btradecenter.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -65,7 +65,7 @@ export const designProjects: DesignProject[] = [
     category: 'Página de Planos · UI Design',
     description: 'Nova página de planos da B2Brazil, apresentando as opções de assinatura de forma clara e comparável.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/plans.png',
+    cover: 'covers/plans.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -73,7 +73,7 @@ export const designProjects: DesignProject[] = [
     category: 'Landing Page · UI Design',
     description: 'Landing page do B2BSafePay, solução de pagamento seguro para negociações entre empresas.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/b2bsafepay.png',
+    cover: 'covers/b2bsafepay.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -81,7 +81,7 @@ export const designProjects: DesignProject[] = [
     category: 'Dashboard · Web App',
     description: 'Central de negociações e dashboard da B2Brazil, redesenhados para organizar propostas e acompanhar negócios.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/negotiation.png',
+    cover: 'covers/negotiation.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -89,7 +89,7 @@ export const designProjects: DesignProject[] = [
     category: 'Navegação · UI Design',
     description: 'Novo header e menu de navegação da B2Brazil, reorganizando a arquitetura de informação para acesso mais rápido às áreas da plataforma.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/new-header.png',
+    cover: 'covers/new-header.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -97,7 +97,7 @@ export const designProjects: DesignProject[] = [
     category: 'Planos · UI Design',
     description: 'Páginas dos planos Premium e Premium Plus da B2Brazil, destacando os benefícios de cada assinatura para empresas que querem vender no exterior.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/premium.png',
+    cover: 'covers/premium.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -105,7 +105,7 @@ export const designProjects: DesignProject[] = [
     category: 'E-mail Marketing · UX Writing',
     description: 'Série de e-mails transacionais e de onboarding da B2Brazil: boas-vindas, cadastro, leads de compra, fornecedores qualificados e dicas para fechar mais negócios.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/notification.png',
+    cover: 'covers/notification.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -113,7 +113,7 @@ export const designProjects: DesignProject[] = [
     category: 'Checkout · UI Design',
     description: 'Modal de upgrade e pagamento do plano Premium, com resumo de benefícios, cupom de desconto e escolha entre PagSeguro, Mercado Pago e PayPal.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/payment-modal.png',
+    cover: 'covers/payment-modal.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
@@ -121,7 +121,7 @@ export const designProjects: DesignProject[] = [
     category: 'Páginas Institucionais · Web',
     description: 'Conjunto de páginas institucionais da B2Brazil, apresentando a empresa, seus serviços e a proposta de valor para o comércio exterior.',
     url: 'https://www.figma.com/@nstelluto',
-    cover: 'covers/institucional.png',
+    cover: 'covers/institucional.jpg',
     palette: ['#f5f5f5', '#e6e6e6'],
   },
 ]
