@@ -139,6 +139,7 @@ const gh = (r: string) => `https://github.com/nstelluto/${r}`
 
 // TODO: confirmar com a Nat quais repositórios entram
 export const codeProjects: CodeProject[] = [
+  { name: 'Ateliê Beads', description: 'Calculadora que converte fotos em moldes para hama e perler beads (2,6 mm e 5 mm), com contagem por cor, tamanho, preço de venda, modo montagem e galeria.', stack: ['React', 'TypeScript', 'Supabase', 'PWA'], repo: gh('atelie-beads'), year: '2026' },
   { name: 'Dashboard Heróis', description: 'Plataforma que lista heróis e vilões, com busca por nome e lista de favoritos.', stack: ['React', 'JavaScript', 'API'], repo: gh('dashboard-herois'), year: '2022' },
   { name: 'Bank Zed', description: 'Tela de criação de conta bancária com validação. Design da interface, logo e layout funcional feitos por mim.', stack: ['React', 'UI Design', 'Branding'], repo: gh('bank_zed'), year: '2021' },
   { name: 'Cuidados Contra Covid-19', description: 'App em React Native que lembra as pessoas de trocar a máscara.', stack: ['React Native', 'Mobile'], repo: gh('cuidadosContraCovid19'), year: '2020' },
