@@ -46,7 +46,7 @@ function Loader({ done }: { done: () => void }) {
   useEffect(() => { if (n === 100) setTimeout(done, 250) }, [n, done])
   return (
     <motion.div className="loader" exit={{ y: '-100%' }} transition={{ duration: 0.9, ease }}>
-      <span className="loader-name"><LogoMark size={56} /> {profile.name}</span>
+      <span className="loader-name"><LogoMark size={64} ink="#14091F" dot="#3D1470" /><Wordmark /></span>
       <span className="loader-count">{n}%</span>
     </motion.div>
   )

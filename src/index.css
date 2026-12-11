@@ -244,10 +244,12 @@ a, button { cursor: pointer; }
 .chat-mail { font-size: 12px; color: var(--muted); text-align: center; user-select: all; }
 .fab:focus-visible, .chat-actions a:focus-visible, .chat-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Marca Stelluto Design */
-.logo { color: var(--ink); gap: 10px; font-style: normal; font-size: inherit; }
-.logo-mark { color: #16161d; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px rgba(243,241,234,.12); }
-.wordmark { display: inline-flex; flex-direction: column; line-height: .9; }
-.wm-name { font-family: var(--serif); font-style: italic; font-size: 24px; letter-spacing: -0.01em; }
-.wm-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-.loader-name { display: inline-flex; align-items: center; gap: 16px; }
+/* Marca Stelluto Design — logo da Nat (Sora) */
+.logo { color: var(--ink); gap: 8px; font-style: normal; font-size: inherit; }
+.logo-mark { flex: none; }
+.wordmark { display: inline-flex; flex-direction: column; gap: 1px; font-family: 'Sora', system-ui, sans-serif; line-height: 1; }
+.wm-name { font-size: 21px; font-weight: 700; letter-spacing: -0.04em; color: #FFFFFF; }
+.wm-sub { font-size: 7.5px; font-weight: 300; letter-spacing: 0.42em; color: #D9C6F5; padding-left: 1px; }
+.loader-name { display: inline-flex; align-items: center; gap: 14px; font-style: normal; }
+.loader-name .wm-name { font-size: clamp(34px, 5vw, 60px); color: #14091F; }
+.loader-name .wm-sub { font-size: clamp(11px, 1.5vw, 18px); color: #3D1470; padding-left: 3px; }
