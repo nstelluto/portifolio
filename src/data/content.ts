@@ -10,8 +10,10 @@ export const profile = {
     github: 'https://github.com/nstelluto',
     figma: 'https://www.figma.com/@nstelluto',
     linkedin: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/',
+    telegram: 'https://t.me/StellutoDesign',
   },
   socials: [
+    { label: 'Telegram', url: 'https://t.me/StellutoDesign' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/' },
     { label: 'Behance', url: 'https://www.behance.net/nataliastelluto1' },
     { label: 'Dribbble', url: 'https://dribbble.com/nstelluto' },

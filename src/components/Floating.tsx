@@ -32,6 +32,7 @@ export default function Floating() {
   }, [open])
 
   const links = [
+    { label: 'Telegram', url: profile.links.telegram },
     { label: 'LinkedIn', url: profile.links.linkedin },
     { label: 'Instagram', url: profile.socials.find((s) => s.label === 'Instagram')?.url ?? '' },
   ]
