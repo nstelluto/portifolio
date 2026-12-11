@@ -26,16 +26,63 @@ export type DesignProject = {
   palette: [string, string]
 }
 
-// Projetos da Figma Community (títulos e capas a completar)
+// Projetos de design (capas exportadas dos arquivos do Figma)
 export const designProjects: DesignProject[] = [
   {
     title: 'LP New WhatsApp',
     category: 'Landing Page · UI Design',
-    year: '2022',
-    description: 'Redesign da landing page do WhatsApp com foco em segurança e simplicidade: hero com mockups em 3D, seções de grupos, mídia e criptografia, depoimentos e CTA de download.',
+    description: 'Redesign da landing page do WhatsApp com foco em segurança e simplicidade: hero com mockups, seções de grupos, mídia e criptografia, depoimentos e CTA de download.',
     url: 'https://www.figma.com/@nstelluto',
     cover: 'covers/lp-whatsapp.png',
     palette: ['#0f1a14', '#1f7a3a'],
+  },
+  {
+    title: 'AmFrota',
+    category: 'App Mobile · UI/UX',
+    description: 'Aplicativo mobile para gestão de abastecimento de frotas, com identidade visual, biblioteca de assets e interfaces mobile.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/amfrota.png',
+    palette: ['#ffffff', '#ffd5d5'],
+  },
+  {
+    title: 'eGames',
+    category: 'Website · Landing Page',
+    description: 'Website para a eGames, do wireframe à interface final, com versões desktop e mobile.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/egames.png',
+    palette: ['#1a1033', '#3a1f6b'],
+  },
+  {
+    title: 'B2BTradeCenter',
+    category: 'Redesign · Web App',
+    description: 'Redesign da plataforma B2BTradeCenter com as mudanças para FDA, comparando o layout antigo com a nova interface.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/b2btradecenter.png',
+    palette: ['#f5f5f5', '#e6e6e6'],
+  },
+  {
+    title: 'B2Brazil Plans',
+    category: 'Página de Planos · UI Design',
+    description: 'Nova página de planos da B2Brazil, apresentando as opções de assinatura de forma clara e comparável.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/plans.png',
+    palette: ['#f5f5f5', '#e6e6e6'],
+  },
+  {
+    title: 'B2BSafePay',
+    category: 'Landing Page · UI Design',
+    description: 'Landing page do B2BSafePay, solução de pagamento seguro para negociações entre empresas.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/b2bsafepay.png',
+    palette: ['#f5f5f5', '#e6e6e6'],
+  },
+  {
+    title: 'B2Brazil Negotiation Center',
+    category: 'Dashboard · Web App',
+    description: 'Central de negociações e dashboard da B2Brazil, redesenhados para organizar propostas e acompanhar negócios.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/negotiation.png',
+    palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
     title: 'The Goonies',
@@ -43,102 +90,6 @@ export const designProjects: DesignProject[] = [
     description: 'Site temático construído no Webflow, com narrativa em rolagem e direção de arte inspirada no filme.',
     url: 'https://the-goonies.webflow.io/',
     palette: ['#ff7a18', '#af002d'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 01',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1131435303425137549',
-    palette: ['#6a5cff', '#00d4ff'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 02',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640574035968848633',
-    palette: ['#d4ff3f', '#1fb96b'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 03',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640576510470553348',
-    palette: ['#ff5ca8', '#7b2ff7'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 04',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640581853630493482',
-    palette: ['#ffb800', '#ff4a1c'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 05',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640590858739048294',
-    palette: ['#00c2a8', '#0057ff'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 06',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640587588871143240',
-    palette: ['#f5f0e6', '#c9b8ff'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 07',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640596426513298319',
-    palette: ['#ff7a18', '#ffcc00'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 08',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640602432097754048',
-    palette: ['#2b2bff', '#ff5ca8'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 09',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640608892179089381',
-    palette: ['#12c2e9', '#c471ed'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 10',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640606741493367767',
-    palette: ['#a8ff78', '#78ffd6'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 11',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640605663611224014',
-    palette: ['#ff6b6b', '#556270'],
-  },
-  {
-    // TODO: título, categoria, descrição e capa reais
-    title: 'Projeto Figma 12',
-    category: 'UI/UX · Figma',
-    description: 'Projeto publicado na Figma Community.',
-    url: 'https://www.figma.com/community/file/1640613610056005645',
-    palette: ['#7f00ff', '#e100ff'],
   },
 ]
 

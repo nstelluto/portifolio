@@ -101,7 +101,7 @@ function DesignWork() {
     <section className="section" id="design">
       <SectionHead index="(01) — Design" title="Projetos de UI/UX" kicker="Interfaces, sistemas e protótipos criados no Figma e no Webflow." />
       <div className="design-grid">
-        {designProjects.map((p, i) => <DesignCard key={p.title} p={p} i={i} />)}
+        {designProjects.map((p, i, a) => <DesignCard key={p.title} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
       </div>
       <FadeUp className="center">
         <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Ver tudo na Figma Community ↗</a></Magnetic>

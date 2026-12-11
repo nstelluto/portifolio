@@ -1,7 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import type { DesignProject } from '../data/content'
 
-export default function DesignCard({ p, i }: { p: DesignProject; i: number }) {
+export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number; wide: boolean }) {
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
   const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 150, damping: 15 })
@@ -14,7 +14,7 @@ export default function DesignCard({ p, i }: { p: DesignProject; i: number }) {
       href={p.url}
       target="_blank"
       rel="noreferrer"
-      className={`design-card ${i % 3 === 0 ? 'wide' : ''}`}
+      className={`design-card ${wide ? 'wide' : ''}`}
       data-cursor="Ver"
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
