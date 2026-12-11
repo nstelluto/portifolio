@@ -328,17 +328,20 @@ function About() {
           </FadeUp>
         ))}
 
-        <FadeUp className="b-card b-skills" delay={0.1}>
-          <span className="b-label">{t(ui.about.skills)}</span>
-          <div className="about-skills">
-            {profile.skills.map((sk) => <span key={t(sk)} className="skill">{t(sk)}</span>)}
+        <FadeUp className="b-foot" delay={0.1}>
+          <div className="b-skillline">
+            <span className="b-label">{t(ui.about.skills)}</span>
+            <p>
+              {profile.skills.map((sk, i) => (
+                <span key={t(sk)}><span className="sk">{t(sk)}</span>{i < profile.skills.length - 1 && <i aria-hidden>✦</i>}{' '}</span>
+              ))}
+            </p>
           </div>
-        </FadeUp>
-
-        <FadeUp className="b-card b-avail" delay={0.15}>
-          <span className="b-dot" aria-hidden />
-          <p>{t(profile.about.availability)}</p>
-          <a href={cvUrl(lang)} download className="btn primary">{t(ui.hero.cv)} ↓</a>
+          <div className="b-availline">
+            <span className="b-dot" aria-hidden />
+            <p>{t(profile.about.availability)}</p>
+            <Magnetic><a href={cvUrl(lang)} download className="btn primary">{t(ui.hero.cv)} ↓</a></Magnetic>
+          </div>
         </FadeUp>
       </div>
     </section>
