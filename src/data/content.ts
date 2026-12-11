@@ -5,6 +5,8 @@ import type { T, Text } from '../i18n'
 export const profile = {
   name: 'Stelluto Design',
   cnpj: '43.042.972/0001-51',
+  // Chave pública do Web3Forms (envio do formulário). Vazia = usa o FormSubmit.
+  web3formsKey: '',
   role: 'UI/UX Designer & Front-end Developer',
   email: 'nataliastellutos@gmail.com',
   links: {

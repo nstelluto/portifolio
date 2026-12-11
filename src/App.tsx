@@ -402,27 +402,33 @@ function ContactForm() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
+    // Tempo limite: se o serviço não responder em 15 s, mostra erro em vez de travar
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 15000)
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          mensagem: desc,
-          _replyto: email,
-          _subject: `${t(ui.contact.formSubject)} — ${email}`,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      })
+      const key = profile.web3formsKey
+      const res = key
+        ? await fetch('https://api.web3forms.com/submit', {
+            method: 'POST', signal: ctrl.signal,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: key, subject: `${t(ui.contact.formSubject)} — ${email}`, from_name: 'Site Stelluto Design', email, replyto: email, message: desc }),
+          })
+        : await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+            method: 'POST', signal: ctrl.signal,
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email, mensagem: desc, _replyto: email, _subject: `${t(ui.contact.formSubject)} — ${email}`, _template: 'table', _captcha: 'false' }),
+          })
       const data = await res.json().catch(() => ({}))
       if (res.ok && String(data.success) === 'true') {
         setStatus('ok'); setEmail(''); setDesc('')
       } else setStatus('error')
     } catch {
       setStatus('error')
+    } finally {
+      clearTimeout(timer)
     }
   }
+
   const waText = encodeURIComponent(desc ? `${t(ui.contact.formHello)} ${desc}` : t(ui.contact.formHello))
   return (
     <FadeUp>
