@@ -342,3 +342,14 @@ a, button { cursor: pointer; }
 .faq-head .btn { justify-self: start; margin-top: 8px; }
 .faq-wrap .faq { max-width: none; }
 @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } .faq-head { position: static; } }
+
+/* Rodapé alinhado: 3 colunas iguais, tudo centralizado na vertical */
+.footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 28px 96px 28px 0; }
+.footer-logo { justify-self: start; align-self: center; line-height: 1; }
+.footer-logo .logo-mark { display: block; }
+.footer-co { justify-self: center; gap: 4px; line-height: 1.35; }
+.footer-co strong, .footer-co .footer-loc { line-height: 1.35; }
+.footer-copy { justify-self: end; line-height: 1.35; }
+@media (max-width: 820px) { .footer { grid-template-columns: 1fr; justify-items: center; padding: 28px 0 104px; } .footer-logo, .footer-co, .footer-copy { justify-self: center; } }
+.footer { padding-right: 0; }
+@media (max-width: 820px) { .footer { padding-bottom: 32px; } }

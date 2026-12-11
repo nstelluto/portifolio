@@ -20,7 +20,12 @@ export default function Floating() {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
 
-  useMotionValueEvent(scrollY, 'change', (y) => setShow(y > 500))
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    // Some quando o rodapé aparece, para não cobrir o copyright
+    const f = document.querySelector('.footer')
+    const footerVisible = !!f && f.getBoundingClientRect().top < window.innerHeight - 8
+    setShow(y > 500 && !footerVisible)
+  })
   useEffect(() => { if (!show) setOpen(false) }, [show])
   useEffect(() => {
     if (!open) return
