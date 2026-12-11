@@ -46,6 +46,7 @@ export const ui = {
     cta: { pt: 'Vamos conversar', en: "Let's talk", es: 'Hablemos' },
   },
   hero: {
+    cv: { pt: 'Baixar CV', en: 'Download CV', es: 'Descargar CV (EN)' },
     eyebrow: { pt: 'Do Brasil para o mundo · aberta a vagas remotas e internacionais', en: 'Based in Brazil · open to remote & international roles', es: 'Desde Brasil para el mundo · abierta a vacantes remotas e internacionales' },
     l1: { pt: 'Design que', en: 'Design that', es: 'Diseño que' },
     l2: { pt: 'ganha vida', en: 'comes alive', es: 'cobra vida' },

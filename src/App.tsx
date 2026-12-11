@@ -1,6 +1,9 @@
 import { motion, useScroll, useSpring, useTransform, AnimatePresence } from 'framer-motion'
 import { LogoMark, Wordmark } from './components/Logo'
 import Lenis from 'lenis'
+
+// PDF do currículo por idioma (espanhol usa o inglês)
+const cvUrl = (lang: string) => (lang === 'pt' ? 'cv/natalia-stelluto-cv-pt.pdf' : 'cv/natalia-stelluto-cv-en.pdf')
 import { useEffect, useRef, useState } from 'react'
 import Cursor from './components/Cursor'
 import Magnetic from './components/Magnetic'
@@ -72,7 +75,7 @@ function Nav() {
 }
 
 function Hero() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
@@ -100,6 +103,7 @@ function Hero() {
             <div className="hero-ctas">
               <Magnetic><a href="#design" className="btn primary">{t(ui.hero.see)}</a></Magnetic>
               <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">Figma ↗</a></Magnetic>
+              <Magnetic><a href={cvUrl(lang)} download className="btn ghost">{t(ui.hero.cv)} ↓</a></Magnetic>
             </div>
           </FadeUp>
         </div>
@@ -191,7 +195,7 @@ function CodeWork() {
 }
 
 function About() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const photoRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
@@ -227,6 +231,7 @@ function About() {
             {profile.skills.map((s) => <span key={t(s)} className="skill">{t(s)}</span>)}
           </FadeUp>
           <FadeUp><p className="about-available"><BrFlag /> {t(profile.about.availability)}</p></FadeUp>
+          <FadeUp><a href={cvUrl(lang)} download className="btn primary about-cv">{t(ui.hero.cv)} ↓</a></FadeUp>
         </div>
       </div>
       <div className="stats">
