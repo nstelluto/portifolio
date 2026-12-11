@@ -60,7 +60,7 @@ function Nav() {
   const links = [[t(ui.nav.design), '#design'], [t(ui.nav.code), '#code'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   return (
     <motion.header className="nav" initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
-      <a href="#top" className="logo" aria-label="Stelluto Design"><LogoMark /><Wordmark /><BrFlag size={18} /></a>
+      <a href="#top" className="logo" aria-label="Stelluto Design"><LogoMark /><Wordmark /></a>
       <nav>
         {links.map(([l, h]) => (
           <a key={h} href={h} className="nav-link"><span data-text={l}>{l}</span></a>
@@ -248,6 +248,41 @@ function Word({ children, progress, range }: { children: string; progress: Retur
   return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
+function WaIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/>
+    </svg>
+  )
+}
+
+function ContactForm() {
+  const { t } = useLang()
+  const [email, setEmail] = useState('')
+  const [desc, setDesc] = useState('')
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const body = `${t(ui.contact.formHello)}\n\n${desc}\n\n${t(ui.contact.formReply)}: ${email}`
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(t(ui.contact.formSubject))}&body=${encodeURIComponent(body)}`
+  }
+  const waText = encodeURIComponent(desc ? `${t(ui.contact.formHello)} ${desc}` : t(ui.contact.formHello))
+  return (
+    <FadeUp>
+      <form className="cform" onSubmit={onSubmit}>
+        <h3 className="cform-title">{t(ui.contact.formTitle)}</h3>
+        <p className="cform-sub">{t(ui.contact.formSub)}</p>
+        <label className="sr-only" htmlFor="cf-email">{t(ui.contact.formEmail)}</label>
+        <input id="cf-email" type="email" required placeholder={t(ui.contact.formEmail)} value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label className="sr-only" htmlFor="cf-desc">{t(ui.contact.formDesc)}</label>
+        <textarea id="cf-desc" required rows={4} placeholder={t(ui.contact.formDesc)} value={desc} onChange={(e) => setDesc(e.target.value)} />
+        <button type="submit" className="cform-send">{t(ui.contact.formSend)}</button>
+        <div className="cform-or"><span>{t(ui.contact.formOr)}</span></div>
+        <a className="cform-wa" href={`${profile.links.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer"><WaIcon /> {t(ui.contact.formWa)}</a>
+      </form>
+    </FadeUp>
+  )
+}
+
 function Contact() {
   const { t } = useLang()
   return (
@@ -264,8 +299,9 @@ function Contact() {
           <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
         ))}
       </div>
+      <ContactForm />
       <footer className="footer">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>© {new Date().getFullYear()} {profile.name} · CNPJ {profile.cnpj}</span>
         <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
         <a href="#top">{t(ui.contact.top)}</a>
       </footer>

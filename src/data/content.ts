@@ -4,16 +4,17 @@ import type { T, Text } from '../i18n'
 
 export const profile = {
   name: 'Stelluto Design',
+  cnpj: '43.042.972/0001-51',
   role: 'UI/UX Designer & Front-end Developer',
   email: 'nataliastellutos@gmail.com',
   links: {
     github: 'https://github.com/nstelluto',
     figma: 'https://www.figma.com/@nstelluto',
     linkedin: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/',
-    telegram: 'https://t.me/StellutoDesign',
+    whatsapp: 'https://wa.me/5515996866924',
   },
   socials: [
-    { label: 'Telegram', url: 'https://t.me/StellutoDesign' },
+    { label: 'WhatsApp', url: 'https://wa.me/5515996866924' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/' },
     { label: 'Behance', url: 'https://www.behance.net/nataliastelluto1' },
     { label: 'Dribbble', url: 'https://dribbble.com/nstelluto' },
