@@ -85,6 +85,14 @@ export const designProjects: DesignProject[] = [
     palette: ['#f5f5f5', '#e6e6e6'],
   },
   {
+    title: 'B2Brazil New Menu Header',
+    category: 'Navegação · UI Design',
+    description: 'Novo header e menu de navegação da B2Brazil, reorganizando a arquitetura de informação para acesso mais rápido às áreas da plataforma.',
+    url: 'https://www.figma.com/@nstelluto',
+    cover: 'covers/new-header.png',
+    palette: ['#f5f5f5', '#e6e6e6'],
+  },
+  {
     title: 'The Goonies',
     category: 'Web Design · Webflow',
     description: 'Site temático construído no Webflow, com narrativa em rolagem e direção de arte inspirada no filme.',
