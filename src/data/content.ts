@@ -41,9 +41,9 @@ export const profile = {
     } as T,
     paragraphs: [
       {
-        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, com mais de 6 anos de experiência criando produtos digitais intuitivos, centrados no usuário e acessíveis.',
-        en: "I'm a Brazilian UI/UX Designer and Front-end Developer with 6+ years of experience designing intuitive, user-centered and accessible digital products.",
-        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, con más de 6 años de experiencia creando productos digitales intuitivos, centrados en el usuario y accesibles.',
+        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, com mais de 10 anos de experiência criando produtos digitais intuitivos, centrados no usuário e acessíveis.',
+        en: "I'm a Brazilian UI/UX Designer and Front-end Developer with 10+ years of experience designing intuitive, user-centered and accessible digital products.",
+        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, con más de 10 años de experiencia creando productos digitales intuitivos, centrados en el usuario y accesibles.',
       },
       {
         pt: 'Atuo em todo o processo de design de produto: pesquisa com usuários, arquitetura de informação, wireframes, protótipos de alta fidelidade, testes de usabilidade e implementação no front-end.',
@@ -56,11 +56,12 @@ export const profile = {
         es: 'Tengo un posgrado en Diseño UI/UX (Google) y soy graduada en Sistemas para Internet. Disfruto colaborar con equipos multidisciplinarios para crear experiencias que unen las necesidades de las personas con los objetivos del negocio.',
       },
     ] as T[],
+    // Números em destaque: valor, sufixo e legenda
     stats: [
-      ['6+', { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' }],
-      [{ pt: 'Pós Google', en: 'Google Postgrad', es: 'Posgrado Google' }, 'UI/UX Design'],
-      ['Design + Code', { pt: 'do research ao front-end', en: 'from research to front-end', es: 'del research al front-end' }],
-    ] as [Text, Text][],
+      { value: 10, suffix: '', label: { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' } },
+      { value: 1, suffix: 'K', label: { pt: 'telas criadas', en: 'screens designed', es: 'pantallas creadas' } },
+      { value: 20, suffix: '', label: { pt: 'clientes atendidos', en: 'clients served', es: 'clientes atendidos' } },
+    ] as { value: number; suffix: string; label: Text }[],
     availability: {
       pt: 'Baseada no Brasil · aberta a oportunidades remotas e internacionais em UI/UX, Product Design e Front-end.',
       en: 'Based in Brazil · open to remote and international opportunities in UI/UX, Product Design and Front-end.',

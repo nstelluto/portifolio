@@ -257,12 +257,38 @@ function About() {
         </div>
       </div>
       <div className="stats">
-        {profile.about.stats.map(([a, b], i) => (
-          <FadeUp key={i} delay={i * 0.1} className="stat"><strong>{t(a)}</strong><span>{t(b)}</span></FadeUp>
+        {profile.about.stats.map((st, i) => (
+          <FadeUp key={i} delay={i * 0.12} className="stat">
+            <strong><span className="stat-plus">+</span><CountUp to={st.value} />{st.suffix}</strong>
+            <span>{t(st.label)}</span>
+          </FadeUp>
         ))}
       </div>
     </section>
   )
+}
+
+function CountUp({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const start = performance.now(), dur = 1400
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / dur)
+        setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
+        if (p < 1) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }, { threshold: 0.5 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [to])
+  return <span ref={ref}>{n}</span>
 }
 
 function Word({ children, progress, range }: { children: string; progress: ReturnType<typeof useScroll>['scrollYProgress']; range: [number, number] }) {
