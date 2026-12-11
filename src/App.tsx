@@ -402,9 +402,9 @@ function ContactForm() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
-    // Tempo limite: se o serviço não responder em 15 s, mostra erro em vez de travar
+    // Tempo limite: se o serviço não responder em 30 s, mostra erro em vez de travar
     const ctrl = new AbortController()
-    const timer = setTimeout(() => ctrl.abort(), 15000)
+    const timer = setTimeout(() => ctrl.abort(), 30000)
     try {
       const key = profile.web3formsKey
       const res = key
@@ -419,7 +419,8 @@ function ContactForm() {
             body: JSON.stringify({ email, mensagem: desc, _replyto: email, _subject: `${t(ui.contact.formSubject)} — ${email}`, _template: 'table', _captcha: 'false' }),
           })
       const data = await res.json().catch(() => ({}))
-      if (res.ok && String(data.success) === 'true') {
+      // Considera enviado quando o serviço responde OK e não diz explicitamente que falhou
+      if (res.ok && String(data.success) !== 'false') {
         setStatus('ok'); setEmail(''); setDesc('')
       } else setStatus('error')
     } catch {
