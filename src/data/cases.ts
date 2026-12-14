@@ -52,6 +52,9 @@ export const cases: Record<string, CaseStudy> = {
       d('Versão mobile', 'Mobile version', 'Versión móvil'),
     ],
   },
+  b2btradecenter: {
+    gallery: ['cases/b2btradecenter-home.jpg'],
+  },
   'b2brazil-plans': {
     deliverables: [
       d('Página de planos com comparação clara', 'Pricing page with a clear comparison', 'Página de planes con comparación clara'),
