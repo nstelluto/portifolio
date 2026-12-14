@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import type { DesignProject } from '../data/content'
 import { ui, useLang } from '../i18n'
+import { caseHref } from './CaseModal'
 
 export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number; wide: boolean }) {
   const { t } = useLang()
@@ -14,9 +15,7 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
 
   return (
     <motion.a
-      href={p.url}
-      target="_blank"
-      rel="noreferrer"
+      href={caseHref(p.slug)}
       className={`design-card ${wide ? 'wide' : ''}`}
       data-cursor={t(ui.design.view)}
       initial={{ opacity: 0, y: 80 }}
