@@ -130,7 +130,7 @@ export const designProjects: DesignProject[] = [
     },
   },
   {
-    slug: 'b2btradecenter', hidden: true, title: 'B2BTradeCenter', category: 'Redesign · Web App', url: P, cover: 'covers/b2btradecenter.jpg', palette: G,
+    slug: 'b2btradecenter', title: 'B2BTradeCenter', category: 'Redesign · Web App', url: P, cover: 'covers/b2btradecenter.jpg', palette: G,
     description: {
       pt: 'Redesign da plataforma B2BTradeCenter com as mudanças para FDA, comparando o layout antigo com a nova interface.',
       en: 'Redesign of the B2BTradeCenter platform for the FDA changes, comparing the old layout with the new interface.',
