@@ -60,18 +60,26 @@ function Loader({ done }: { done: () => void }) {
 }
 
 function Nav() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const links = [[t(ui.nav.design), '#design'], [t(ui.nav.services), '#services'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   const [active, setActive] = useState('')
   const [menu, setMenu] = useState(false)
+  const panel = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!menu) return
     lockScroll(true)
+    document.documentElement.classList.add('menu-open')
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    // Fecha ao tocar fora do painel (o botão do menu cuida de si mesmo)
+    const onDown = (e: PointerEvent) => {
+      const el = e.target as HTMLElement
+      if (!panel.current?.contains(el) && !el.closest('.burger, .lang')) setMenu(false)
+    }
+    window.addEventListener('pointerdown', onDown)
     const onResize = () => window.innerWidth > 720 && setMenu(false)
     window.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
-    return () => { lockScroll(false); window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
+    return () => { lockScroll(false); document.documentElement.classList.remove('menu-open'); window.removeEventListener('pointerdown', onDown); window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
   }, [menu])
   useEffect(() => {
     // Destaca no menu a seção que ocupa a linha a 40% da altura da tela
@@ -92,7 +100,7 @@ function Nav() {
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
   }, [])
   return (
-    <motion.header className="nav" initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
+    <motion.header className={`nav${menu ? ' menu-open' : ''}`} initial={{ y: -80 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
       <a href="#top" className="logo" aria-label="Stelluto Design"><LogoMark /><Wordmark /></a>
       <nav>
         {links.map(([l, h]) => (
@@ -112,21 +120,28 @@ function Nav() {
       </div>
       <AnimatePresence>
         {menu && (
-          <motion.div id="mobile-menu" className="mmenu" initial={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
-            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 40px)' }} exit={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
-            transition={{ duration: 0.6, ease }}>
-            <nav aria-label="Menu">
+          <motion.div id="mobile-menu" className="mmenu" ref={panel}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.28, ease }}>
+            <nav aria-label="Menu" className="mmenu-main">
               {[links[0], [t(ui.nav.code), '#code'], ...links.slice(1)].map(([l, h], i) => (
                 <motion.a key={h} href={h} onClick={() => setMenu(false)} className={active === h.slice(1) ? 'active' : ''}
-                  initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease }}>
-                  <span className="mono">0{i + 1}</span>{l}
+                  aria-current={active === h.slice(1) ? 'true' : undefined}
+                  initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.035, duration: 0.3, ease }}>
+                  {l}<span aria-hidden>→</span>
                 </motion.a>
               ))}
             </nav>
-            <motion.div className="mmenu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
-              <a href="#contact-form" className="btn primary" onClick={() => setMenu(false)}>{t(ui.nav.cta)} →</a>
-              <a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn ghost"><WaIcon /> WhatsApp</a>
-            </motion.div>
+            <ul className="mmenu-sub">
+              {profile.socials.filter((s) => s.label !== 'WhatsApp').map((s) => (
+                <li key={s.label}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>
+              ))}
+              <li><a href={cvUrl(lang)} download>{t(ui.hero.cv)}</a></li>
+            </ul>
+            <div className="mmenu-foot">
+              <a href="#contact-form" className="mbtn primary" onClick={() => setMenu(false)}>{t(ui.nav.cta)}</a>
+              <a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="mbtn ghost"><WaIcon /> WhatsApp</a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
