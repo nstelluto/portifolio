@@ -45,6 +45,8 @@ export const ui = {
     about: { pt: 'Sobre', en: 'About', es: 'Nosotros' },
     contact: { pt: 'Contato', en: 'Contact', es: 'Contacto' },
     cta: { pt: 'Solicitar orçamento', en: 'Get a quote', es: 'Pedir presupuesto' },
+    menu: { pt: 'Abrir menu', en: 'Open menu', es: 'Abrir menú' },
+    close: { pt: 'Fechar menu', en: 'Close menu', es: 'Cerrar menú' },
   },
   hero: {
     cv: { pt: 'Baixar CV', en: 'Download CV', es: 'Descargar CV (EN)' },
@@ -57,17 +59,19 @@ export const ui = {
     see: { pt: 'Ver projetos ↓', en: 'See our work ↓', es: 'Ver proyectos ↓' },
   },
   design: {
-    index: { pt: '(03) — Projetos', en: '(03) — Work', es: '(03) — Proyectos' },
+    index: { pt: '(01) — Projetos', en: '(01) — Work', es: '(01) — Proyectos' },
     title: { pt: 'Projetos que criamos', en: 'Work we created', es: 'Proyectos que creamos' },
     kicker: { pt: 'Sites, plataformas e apps desenhados para empresas reais. O seu pode ser o próximo.', en: 'Websites, platforms and apps designed for real businesses. Yours could be next.', es: 'Sitios, plataformas y apps diseñados para empresas reales. El tuyo puede ser el próximo.' },
     all: { pt: 'Ver tudo na Figma Community ↗', en: 'See all on Figma Community ↗', es: 'Ver todo en Figma Community ↗' },
     view: { pt: 'Ver', en: 'View', es: 'Ver' },
   },
   code: {
-    index: { pt: '(04) — Código', en: '(04) — Code', es: '(04) — Código' },
+    index: { pt: '(02) — Código', en: '(02) — Code', es: '(02) — Código' },
     title: { pt: 'Do design ao código', en: 'From design to code', es: 'Del diseño al código' },
     kicker: { pt: 'Também desenvolvemos: apps web e mobile construídos de ponta a ponta.', en: 'We build them too: web and mobile apps developed end to end.', es: 'También desarrollamos: apps web y móviles construidas de principio a fin.' },
     all: { pt: 'Todos', en: 'All', es: 'Todos' },
+    live: { pt: 'Ao vivo', en: 'Live', es: 'En vivo' },
+    more: { pt: 'Ver mais projetos', en: 'See more projects', es: 'Ver más proyectos' },
   },
   about: {
     index: { pt: '(05) — Sobre', en: '(05) — About', es: '(05) — Nosotros' },
@@ -77,7 +81,7 @@ export const ui = {
     skills: { pt: 'Ferramentas e habilidades', en: 'Tools & skills', es: 'Herramientas y habilidades' },
   },
   contact: {
-    index: { pt: '(07) — Contato', en: '(07) — Contact', es: '(07) — Contacto' },
+    index: { pt: '(08) — Contato', en: '(08) — Contact', es: '(08) — Contacto' },
     l1: { pt: 'Vamos criar', en: "Let's build", es: 'Creemos' },
     l2: { pt: 'seu projeto?', en: 'your project?', es: 'tu proyecto?' },
     location: { pt: 'Brasil · Horário de Brasília (UTC−3)', en: 'Brazil · Brasília time (UTC−3)', es: 'Brasil · Hora de Brasilia (UTC−3)' },
@@ -98,20 +102,26 @@ export const ui = {
     formReply: { pt: 'Meu e-mail para resposta', en: 'My email for your reply', es: 'Mi correo para responder' },
   },
   services: {
-    index: { pt: '(01) — Serviços', en: '(01) — Services', es: '(01) — Servicios' },
+    index: { pt: '(03) — Serviços', en: '(03) — Services', es: '(03) — Servicios' },
     title: { pt: 'O que criamos para você', en: 'What we create for you', es: 'Lo que creamos para ti' },
     kicker: { pt: 'Escolha um ponto de partida. Montamos o escopo junto com você.', en: 'Pick a starting point. We shape the scope together with you.', es: 'Elige un punto de partida. Armamos el alcance contigo.' },
     want: { pt: 'Quero esse →', en: 'I want this →', es: 'Lo quiero →' },
   },
   process: {
-    index: { pt: '(02) — Como funciona', en: '(02) — How it works', es: '(02) — Cómo funciona' },
+    index: { pt: '(04) — Como funciona', en: '(04) — How it works', es: '(04) — Cómo funciona' },
     title: { pt: 'Simples, do início ao fim', en: 'Simple, start to finish', es: 'Simple, de principio a fin' },
     kicker: { pt: 'Você acompanha cada etapa e aprova antes de seguir.', en: 'You follow every step and approve before we move on.', es: 'Acompañas cada etapa y apruebas antes de seguir.' },
   },
   faq: {
-    index: { pt: '(06) — Dúvidas', en: '(06) — FAQ', es: '(06) — Preguntas' },
+    index: { pt: '(07) — Dúvidas', en: '(07) — FAQ', es: '(07) — Preguntas' },
     title: { pt: 'Perguntas frequentes', en: 'Frequently asked questions', es: 'Preguntas frecuentes' },
     more: { pt: 'Não achou sua dúvida? Fale com a gente e respondemos rapidinho.', en: "Didn't find your question? Talk to us and we'll reply quickly.", es: '¿No encontraste tu duda? Escríbenos y respondemos enseguida.' },
+  },
+  testimonials: {
+    index: { pt: '(06) — Clientes', en: '(06) — Clients', es: '(06) — Clientes' },
+    title: { pt: 'Quem já trabalhou comigo', en: 'Who I have worked with', es: 'Con quién he trabajado' },
+    kicker: { pt: 'O que dizem as empresas e pessoas que confiaram no meu trabalho.', en: 'What companies and people who trusted my work say.', es: 'Lo que dicen las empresas y personas que confiaron en mi trabajo.' },
+    clients: { pt: 'Empresas atendidas', en: 'Clients', es: 'Empresas atendidas' },
   },
   band: {
     title: { pt: 'Tem uma ideia? A gente transforma em produto.', en: 'Got an idea? We turn it into a product.', es: '¿Tienes una idea? La convertimos en producto.' },

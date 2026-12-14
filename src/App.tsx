@@ -9,6 +9,10 @@ import Cursor from './components/Cursor'
 import Magnetic from './components/Magnetic'
 import DesignCard from './components/DesignCard'
 import Floating from './components/Floating'
+import CaseModal from './components/CaseModal'
+import { clients, testimonials } from './data/content'
+import { lockScroll, setLenis } from './lib/scroll'
+import { initAnalytics } from './lib/track'
 import { FadeUp, SplitReveal } from './components/Reveal'
 import { codeProjects, designProjects, faqs, processSteps, profile, services } from './data/content'
 import { LangProvider, langs, ui, useLang } from './i18n'
@@ -57,11 +61,21 @@ function Loader({ done }: { done: () => void }) {
 
 function Nav() {
   const { t } = useLang()
-  const links = [[t(ui.nav.services), '#services'], [t(ui.nav.design), '#design'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
+  const links = [[t(ui.nav.design), '#design'], [t(ui.nav.services), '#services'], [t(ui.nav.about), '#about'], [t(ui.nav.contact), '#contact']]
   const [active, setActive] = useState('')
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    if (!menu) return
+    lockScroll(true)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    const onResize = () => window.innerWidth > 720 && setMenu(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => { lockScroll(false); window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize) }
+  }, [menu])
   useEffect(() => {
     // Destaca no menu a seção que ocupa a linha a 40% da altura da tela
-    const ids = ['services', 'design', 'about', 'contact']
+    const ids = ['design', 'code', 'services', 'about', 'contact']
     const onScroll = () => {
       const line = window.innerHeight * 0.4
       let cur = ''
@@ -90,8 +104,32 @@ function Nav() {
       </nav>
       <div className="nav-right">
         <LangSwitch />
-        <a href="#contact" className="nav-cta">{t(ui.nav.cta)}</a>
+        <a href="#contact-form" className="nav-cta">{t(ui.nav.cta)}</a>
+        <button type="button" className={`burger${menu ? ' is-open' : ''}`} onClick={() => setMenu((v) => !v)}
+          aria-expanded={menu} aria-controls="mobile-menu" aria-label={t(menu ? ui.nav.close : ui.nav.menu)}>
+          <span /><span />
+        </button>
       </div>
+      <AnimatePresence>
+        {menu && (
+          <motion.div id="mobile-menu" className="mmenu" initial={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 40px) 40px)' }} exit={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
+            transition={{ duration: 0.6, ease }}>
+            <nav aria-label="Menu">
+              {[links[0], [t(ui.nav.code), '#code'], ...links.slice(1)].map(([l, h], i) => (
+                <motion.a key={h} href={h} onClick={() => setMenu(false)} className={active === h.slice(1) ? 'active' : ''}
+                  initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease }}>
+                  <span className="mono">0{i + 1}</span>{l}
+                </motion.a>
+              ))}
+            </nav>
+            <motion.div className="mmenu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
+              <a href="#contact-form" className="btn primary" onClick={() => setMenu(false)}>{t(ui.nav.cta)} →</a>
+              <a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn ghost"><WaIcon /> WhatsApp</a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   )
 }
@@ -246,7 +284,7 @@ function DesignWork() {
     <section className="section" id="design">
       <SectionHead index={t(ui.design.index)} title={t(ui.design.title)} kicker={t(ui.design.kicker)} />
       <div className="design-grid">
-        {designProjects.map((p, i, a) => <DesignCard key={t(p.title)} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
+        {designProjects.filter((p) => !p.hidden).map((p, i, a) => <DesignCard key={t(p.title)} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
       </div>
       <FadeUp className="center">
         <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">{t(ui.design.all)}</a></Magnetic>
@@ -261,13 +299,17 @@ function CodeWork() {
   const [active, setActive] = useState<number | null>(null)
   const stacks = [ALL, ...Array.from(new Set(codeProjects.flatMap((p) => p.stack[0])))]
   const [filter, setFilter] = useState(ALL)
-  const list = codeProjects.filter((p) => filter === ALL || p.stack[0] === filter)
+  const [more, setMore] = useState(false)
+  const byStack = codeProjects.filter((p) => filter === ALL || p.stack[0] === filter)
+  // Em "Todos", mostra só os destaques até a pessoa pedir o resto
+  const list = filter === ALL && !more ? byStack.filter((p) => p.featured) : byStack
+  const hiddenCount = byStack.length - list.length
   return (
     <section className="section dark" id="code">
       <SectionHead index={t(ui.code.index)} title={t(ui.code.title)} kicker={t(ui.code.kicker)} />
       <div className="filters">
         {stacks.map((s) => (
-          <button key={s} className={`chip ${filter === s ? 'on' : ''}`} onClick={() => setFilter(s)}>
+          <button key={s} type="button" aria-pressed={filter === s} className={`chip ${filter === s ? 'on' : ''}`} onClick={() => setFilter(s)}>
             {filter === s && <motion.span layoutId="chip-bg" className="chip-bg" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
             <span>{s === ALL ? t(ui.code.all) : s}</span>
           </button>
@@ -285,17 +327,23 @@ function CodeWork() {
               transition={{ duration: 0.4, ease }}
               onPointerEnter={() => setActive(i)}
             >
-              <a href={p.repo} target="_blank" rel="noreferrer" data-cursor="Repo">
+              <a href={p.repo} target="_blank" rel="noreferrer" data-cursor="Repo" className={p.demo ? 'has-live' : undefined}>
                 <span className="mono year">{p.year}</span>
                 <span className="code-name">{t(p.name)}</span>
                 <span className="code-desc">{t(p.description)}</span>
                 <span className="code-stack">{p.stack.map((s) => <em key={s}>{s}</em>)}</span>
                 <span className="arrow">↗</span>
               </a>
+              {p.demo && <a className="code-live" href={p.demo} target="_blank" rel="noreferrer" data-track={`ao-vivo/${p.repo.split('/').pop()}`}><i aria-hidden /> {t(ui.code.live)}</a>}
             </motion.li>
           ))}
         </AnimatePresence>
       </motion.ul>
+      {hiddenCount > 0 && (
+        <div className="center">
+          <button type="button" className="btn ghost" onClick={() => setMore(true)}>{t(ui.code.more)} ({hiddenCount}) ↓</button>
+        </div>
+      )}
     </section>
   )
 }
@@ -342,6 +390,34 @@ function About() {
           </div>
         </FadeUp>
       </div>
+    </section>
+  )
+}
+
+function Testimonials() {
+  const { t } = useLang()
+  if (!testimonials.length && !clients.length) return null
+  return (
+    <section className="section" id="testimonials">
+      <SectionHead index={t(ui.testimonials.index)} title={t(ui.testimonials.title)} kicker={t(ui.testimonials.kicker)} />
+      {clients.length > 0 && (
+        <ul className="clients" aria-label={t(ui.testimonials.clients)}>
+          {clients.map((c) => <li key={c.name}>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : c.name}</li>)}
+        </ul>
+      )}
+      {testimonials.length > 0 && (
+        <div className="quotes">
+          {testimonials.map((q, i) => (
+            <FadeUp key={i} delay={i * 0.08} className="quote">
+              <blockquote>“{t(q.quote)}”</blockquote>
+              <div className="quote-by">
+                {q.photo && <img src={q.photo} alt="" loading="lazy" />}
+                <span><strong>{q.name}</strong>{t(q.role)}</span>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
@@ -474,24 +550,36 @@ function Contact() {
 
 function Site() {
   const { lang } = useLang()
-  const [loading, setLoading] = useState(true)
+  // Tela de abertura só na primeira visita da sessão (e nunca para quem prefere menos movimento)
+  const [loading, setLoading] = useState(() => {
+    try {
+      if (sessionStorage.getItem('seen') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash.startsWith('#/')) return false
+      sessionStorage.setItem('seen', '1')
+    } catch { return false }
+    return true
+  })
+  useEffect(() => { initAnalytics() }, [])
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const lenis = new Lenis({ lerp: 0.1 })
+    setLenis(lenis)
     let id = 0
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf) }
     id = requestAnimationFrame(raf)
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null
-      if (!a) return
+      const href = a?.getAttribute('href')
+      // Links "#/projeto/..." abrem o estudo de caso; os demais rolam suavemente até a seção
+      if (!href || href.startsWith('#/') || href === '#') return
       e.preventDefault()
-      lenis.scrollTo(a.getAttribute('href')!, { offset: -20 })
+      lockScroll(false)
+      lenis.scrollTo(href, { offset: -20 })
     }
     document.addEventListener('click', onClick)
-    return () => { cancelAnimationFrame(id); lenis.destroy(); document.removeEventListener('click', onClick) }
+    return () => { cancelAnimationFrame(id); setLenis(null); lenis.destroy(); document.removeEventListener('click', onClick) }
   }, [])
 
   return (
@@ -505,17 +593,19 @@ function Site() {
         <main key={lang}>
           <Hero />
           <Marquee />
-          <Services />
-          <Process />
           <DesignWork />
           <CodeWork />
+          <Services />
+          <Process />
           <CtaBand />
           <About />
+          <Testimonials />
           <Faq />
           <Contact />
         </main>
       )}
       {!loading && <Floating />}
+      {!loading && <CaseModal />}
     </>
   )
 }
