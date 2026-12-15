@@ -67,9 +67,20 @@ export const cases: Record<string, CaseStudy> = {
     ],
   },
   'b2brazil-negotiation': {
+    challenge: d(
+      'Reunir em um só lugar as negociações com empresas de vários países, cada uma com seu prazo e seu status, sem que o usuário perca de vista o que precisa de resposta.',
+      'Bring negotiations with companies from many countries into one place, each with its own deadline and status, without users losing track of what needs a reply.',
+      'Reunir en un solo lugar las negociaciones con empresas de varios países, cada una con su plazo y su estado, sin que el usuario pierda de vista lo que necesita respuesta.',
+    ),
+    process: d(
+      'Mantive a lista de negociações sempre visível, ao lado da área de trabalho. Cada linha mostra quem é o contato, o país, o selo de verificação e as mensagens pendentes. Os prazos ganharam cor e contagem regressiva, para o mais urgente saltar aos olhos. Busca, filtros e paginação ajudam quem tem muitas negociações abertas. O cadastro foi dividido em cinco etapas curtas, com uma ação principal por vez.',
+      'I kept the negotiation list always visible, next to the work area. Each row shows the contact, country, verification badge and pending messages. Deadlines got colors and a countdown, so the most urgent one stands out. Search, filters and pagination help people with many open negotiations. Profile setup was split into five short steps, with one main action at a time.',
+      'Mantuve la lista de negociaciones siempre visible, junto al área de trabajo. Cada fila muestra el contacto, el país, la insignia de verificación y los mensajes pendientes. Los plazos tienen color y cuenta regresiva, para que lo más urgente salte a la vista. Búsqueda, filtros y paginación ayudan a quien tiene muchas negociaciones abiertas. El registro se dividió en cinco pasos cortos, con una acción principal a la vez.',
+    ),
     deliverables: [
       d('Central de negociações', 'Negotiation center', 'Central de negociaciones'),
       d('Dashboard para acompanhar propostas', 'Dashboard to track proposals', 'Dashboard para seguir propuestas'),
+      d('Cadastro em cinco etapas', 'Five-step profile setup', 'Registro en cinco pasos'),
     ],
   },
   'b2brazil-header': {
