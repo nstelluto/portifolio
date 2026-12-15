@@ -45,9 +45,9 @@ export const profile = {
     } as T,
     paragraphs: [
       {
-        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, com mais de 10 anos de experiência criando produtos digitais intuitivos, centrados no usuário e acessíveis.',
-        en: "I'm a Brazilian UI/UX Designer and Front-end Developer with 10+ years of experience designing intuitive, user-centered and accessible digital products.",
-        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, con más de 10 años de experiencia creando productos digitales intuitivos, centrados en el usuario y accesibles.',
+        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, atuando desde 2018 na criação de produtos digitais intuitivos, centrados no usuário e acessíveis.',
+        en: "I'm a Brazilian UI/UX Designer and Front-end Developer who has been designing intuitive, user-centered and accessible digital products since 2018.",
+        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, creando desde 2018 productos digitales intuitivos, centrados en el usuario y accesibles.',
       },
       {
         pt: 'Atuo em todo o processo de design de produto: pesquisa com usuários, arquitetura de informação, wireframes, protótipos de alta fidelidade, testes de usabilidade e implementação no front-end.',
@@ -55,14 +55,14 @@ export const profile = {
         es: 'Trabajo en todo el proceso de diseño de producto: investigación con usuarios, arquitectura de información, wireframes, prototipos de alta fidelidad, pruebas de usabilidad e implementación front-end.',
       },
       {
-        pt: 'Sou pós-graduada em UI/UX Design (Google) e formada em Sistemas para Internet. Gosto de trabalhar com times multidisciplinares para criar experiências que unem as necessidades das pessoas aos objetivos do negócio.',
-        en: 'Postgraduate in UI/UX Design (Google) with a degree in Internet Systems. I enjoy collaborating with cross-functional teams to create impactful digital experiences that combine user needs with business goals.',
-        es: 'Tengo un posgrado en Diseño UI/UX (Google) y soy graduada en Sistemas para Internet. Disfruto colaborar con equipos multidisciplinarios para crear experiencias que unen las necesidades de las personas con los objetivos del negocio.',
+        pt: 'Tenho formação em UI/UX Design pelo Google e sou tecnóloga em Sistemas para Internet. Gosto de trabalhar com times multidisciplinares para criar experiências que unem as necessidades das pessoas aos objetivos do negócio.',
+        en: 'I trained in UI/UX Design with Google and hold a technology degree in Internet Systems. I enjoy collaborating with cross-functional teams to create impactful digital experiences that combine user needs with business goals.',
+        es: 'Tengo formación en Diseño UI/UX por Google y soy tecnóloga en Sistemas para Internet. Disfruto colaborar con equipos multidisciplinarios para crear experiencias que unen las necesidades de las personas con los objetivos del negocio.',
       },
     ] as T[],
     // Números em destaque: valor, sufixo e legenda
     stats: [
-      { value: 10, suffix: '', label: { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' } },
+      { value: 8, suffix: '', label: { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' } },
       { value: 1, suffix: 'K', label: { pt: 'telas criadas', en: 'screens designed', es: 'pantallas creadas' } },
       { value: 20, suffix: '', label: { pt: 'clientes atendidos', en: 'clients served', es: 'clientes atendidos' } },
     ] as { value: number; suffix: string; label: Text }[],
@@ -222,7 +222,7 @@ export const codeProjects: CodeProject[] = [
     pt: 'Site da Toca Pixel, loja de artesanato em hama beads, com estética de videogame, sistema de níveis e vitrine de peças.',
     en: 'Website for Toca Pixel, a hama bead craft shop, with a video-game look, a level system and a product gallery.',
     es: 'Sitio de Toca Pixel, tienda de artesanía en hama beads, con estética de videojuego, sistema de niveles y vitrina de piezas.' } },
-  { featured: true, name: 'Ateliê Beads', year: '2026', stack: ['React', 'TypeScript', 'Supabase', 'PWA'], repo: gh('atelie-beads'), description: {
+  { featured: true, name: 'Ateliê Beads', year: '2026', stack: ['React', 'TypeScript', 'Vite', 'ONNX Runtime Web'], repo: gh('atelie-beads'), demo: 'https://nstelluto.github.io/atelie-beads/', description: {
     pt: 'Calculadora que converte fotos em moldes para hama e perler beads (2,6 mm e 5 mm), com contagem por cor, tamanho, preço de venda, modo montagem e galeria.',
     en: 'Tool that turns photos into hama and perler bead patterns (2.6 mm and 5 mm), with per-color counts, size, sale price, assembly mode and gallery.',
     es: 'Calculadora que convierte fotos en patrones para hama y perler beads (2,6 mm y 5 mm), con conteo por color, tamaño, precio de venta, modo montaje y galería.' } },
