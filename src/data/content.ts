@@ -14,12 +14,12 @@ export const profile = {
   links: {
     github: 'https://github.com/nstelluto',
     figma: 'https://www.figma.com/@nstelluto',
-    linkedin: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/',
+    linkedin: 'https://www.linkedin.com/in/natalia-stelluto/',
     whatsapp: 'https://wa.me/5515996866924',
   },
   socials: [
     { label: 'WhatsApp', url: 'https://wa.me/5515996866924' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-stelluto-22ba94169/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/natalia-stelluto/' },
     { label: 'Behance', url: 'https://www.behance.net/nataliastelluto1' },
     { label: 'Dribbble', url: 'https://dribbble.com/nstelluto' },
     { label: 'Instagram', url: 'https://www.instagram.com/stelluto.design/' },
@@ -100,9 +100,9 @@ export const designProjects: DesignProject[] = [
     slug: 'toca-pixel', title: 'Toca Pixel', category: { pt: 'Site · Design + Código', en: 'Website · Design + Code', es: 'Sitio · Diseño + Código' },
     url: 'https://nstelluto.github.io/toca-pixel/', video: 'media/toca-pixel.mp4', poster: 'media/toca-pixel-poster.jpg', palette: ['#2a0f52', '#5B1FA0'],
     description: {
-      pt: 'Vitrine online de artesanato em hama beads com clima de videogame: pixel art, sistema de níveis e XP, vitrine de peças e pedidos de encomenda. Design e código do zero.',
-      en: 'Online showcase for handmade hama bead art with a video-game feel: pixel art, levels and XP, a product gallery and custom orders. Designed and built from scratch.',
-      es: 'Vitrina online de artesanía en hama beads con estilo de videojuego: pixel art, niveles y XP, vitrina de piezas y pedidos por encargo. Diseño y código desde cero.',
+      pt: 'Vitrine online de artesanato em hama beads com clima de videogame: pixel art, corações, conquistas, jogo de montar peças, vitrine e pedidos de encomenda. Design e código do zero.',
+      en: 'Online showcase for handmade hama bead art with a video-game feel: pixel art, hearts, achievements, a build-your-own game, a product gallery and custom orders. Designed and built from scratch.',
+      es: 'Vitrina online de artesanía en hama beads con estilo de videojuego: pixel art, corazones, logros, juego para crear piezas, vitrina y pedidos por encargo. Diseño y código desde cero.',
     },
   },
   {
@@ -219,9 +219,9 @@ const gh = (r: string) => `https://github.com/nstelluto/${r}`
 
 export const codeProjects: CodeProject[] = [
   { featured: true, name: 'Toca Pixel', year: '2026', stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'], repo: gh('toca-pixel'), demo: 'https://nstelluto.github.io/toca-pixel/', description: {
-    pt: 'Site da Toca Pixel, loja de artesanato em hama beads, com estética de videogame, sistema de níveis e vitrine de peças.',
-    en: 'Website for Toca Pixel, a hama bead craft shop, with a video-game look, a level system and a product gallery.',
-    es: 'Sitio de Toca Pixel, tienda de artesanía en hama beads, con estética de videojuego, sistema de niveles y vitrina de piezas.' } },
+    pt: 'Site da Toca Pixel, loja de artesanato em hama beads, com estética de videogame, conquistas, jogo de pixel art e vitrine de peças.',
+    en: 'Website for Toca Pixel, a hama bead craft shop, with a video-game look, achievements, a pixel art game and a product gallery.',
+    es: 'Sitio de Toca Pixel, tienda de artesanía en hama beads, con estética de videojuego, logros, juego de pixel art y vitrina de piezas.' } },
   { featured: true, name: 'Ateliê Beads', year: '2026', stack: ['React', 'TypeScript', 'Vite', 'ONNX Runtime Web'], repo: gh('atelie-beads'), demo: 'https://nstelluto.github.io/atelie-beads/', description: {
     pt: 'Calculadora que converte fotos em moldes para hama e perler beads (2,6 mm e 5 mm), com contagem por cor, tamanho, preço de venda, modo montagem e galeria.',
     en: 'Tool that turns photos into hama and perler bead patterns (2.6 mm and 5 mm), with per-color counts, size, sale price, assembly mode and gallery.',
