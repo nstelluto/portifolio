@@ -45,9 +45,9 @@ export const profile = {
     } as T,
     paragraphs: [
       {
-        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, atuando desde 2018 na criação de produtos digitais intuitivos, centrados no usuário e acessíveis.',
-        en: "I'm a Brazilian UI/UX Designer and Front-end Developer who has been designing intuitive, user-centered and accessible digital products since 2018.",
-        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, creando desde 2018 productos digitales intuitivos, centrados en el usuario y accesibles.',
+        pt: 'Sou UI/UX Designer e Desenvolvedora Front-end brasileira, atuando desde 2019 na criação de produtos digitais intuitivos, centrados no usuário e acessíveis.',
+        en: "I'm a Brazilian UI/UX Designer and Front-end Developer who has been designing intuitive, user-centered and accessible digital products since 2019.",
+        es: 'Soy Diseñadora UI/UX y Desarrolladora Front-end brasileña, creando desde 2019 productos digitales intuitivos, centrados en el usuario y accesibles.',
       },
       {
         pt: 'Atuo em todo o processo de design de produto: pesquisa com usuários, arquitetura de informação, wireframes, protótipos de alta fidelidade, testes de usabilidade e implementação no front-end.',
@@ -62,7 +62,7 @@ export const profile = {
     ] as T[],
     // Números em destaque: valor, sufixo e legenda
     stats: [
-      { value: 8, suffix: '', label: { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' } },
+      { value: 7, suffix: '', label: { pt: 'anos de experiência', en: 'years of experience', es: 'años de experiencia' } },
       { value: 1, suffix: 'K', label: { pt: 'telas criadas', en: 'screens designed', es: 'pantallas creadas' } },
       { value: 20, suffix: '', label: { pt: 'clientes atendidos', en: 'clients served', es: 'clientes atendidos' } },
     ] as { value: number; suffix: string; label: Text }[],
