@@ -26,7 +26,7 @@ export const cases: Record<string, CaseStudy> = {
     live: 'https://nstelluto.github.io/toca-pixel/',
     deliverables: [
       d('Identidade com estética de videogame e pixel art', 'Video-game visual identity and pixel art', 'Identidad con estética de videojuego y pixel art'),
-      d('Sistema de níveis e XP para explorar a vitrine', 'Levels and XP system to explore the gallery', 'Sistema de niveles y XP para explorar la vitrina'),
+      d('Corações e conquistas para quem explora a vitrine', 'Hearts and achievements for exploring the gallery', 'Corazones y logros para quien explora la vitrina'),
       d('Vitrine de peças e pedidos de encomenda', 'Product gallery and custom orders', 'Vitrina de piezas y pedidos por encargo'),
       d('Código do zero e publicação no GitHub Pages', 'Built from scratch and deployed on GitHub Pages', 'Código desde cero y publicación en GitHub Pages'),
     ],
