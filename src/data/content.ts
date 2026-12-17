@@ -67,9 +67,9 @@ export const profile = {
       { value: 20, suffix: '', label: { pt: 'clientes atendidos', en: 'clients served', es: 'clientes atendidos' } },
     ] as { value: number; suffix: string; label: Text }[],
     availability: {
-      pt: 'Baseada no Brasil · aberta a oportunidades remotas e internacionais em UI/UX, Product Design e Front-end.',
-      en: 'Based in Brazil · open to remote and international opportunities in UI/UX, Product Design and Front-end.',
-      es: 'Desde Brasil · abierta a oportunidades remotas e internacionales en UI/UX, Product Design y Front-end.',
+      pt: 'Baseada no Brasil · aberta a projetos e conversas.',
+      en: 'Based in Brazil · open to projects and conversations.',
+      es: 'Desde Brasil · abierta a proyectos y conversaciones.',
     } as T,
   },
 }
