@@ -517,7 +517,6 @@ function ContactForm() {
   return (
     <FadeUp>
       <form className="cform" id="contact-form" onSubmit={onSubmit}>
-        <h3 className="cform-title">{t(ui.contact.formTitle)}</h3>
         <p className="cform-sub">{t(ui.contact.formSub)}</p>
         <label className="sr-only" htmlFor="cf-email">{t(ui.contact.formEmail)}</label>
         <input id="cf-email" type="email" required placeholder={t(ui.contact.formEmail)} value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -550,6 +549,7 @@ function Contact() {
         <br />
         <SplitReveal text={t(ui.contact.l2)} className="serif" delay={0.15} />
       </h2>
+      <FadeUp><p className="contact-sub">{t(ui.contact.formTitle)}</p></FadeUp>
       <div className="contact-links">
         {profile.socials.map((s) => (
           <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
