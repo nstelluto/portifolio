@@ -233,20 +233,131 @@ function Services() {
   )
 }
 
+const iconProps = { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+const stepIcons = [
+  <svg {...iconProps}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" /></svg>,
+  <svg {...iconProps}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>,
+  <svg {...iconProps}><path d="m12 19 7-7 3 3-7 7-3-3Z" /><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z" /><path d="m2 2 7.6 7.6" /><circle cx="11" cy="11" r="2" /></svg>,
+  <svg {...iconProps}><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z" /><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" /></svg>,
+]
+
+function StepVisual({ i }: { i: number }) {
+  const { t } = useLang()
+  const P = ui.process
+  if (i === 0) return (
+    <div className="pv pv-chat">
+      <div className="pv-bar"><i /><i /><i /><span>WhatsApp · Nat</span></div>
+      <motion.p className="bub in" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>{t(P.chat1)}</motion.p>
+      <motion.p className="bub out" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>{t(P.chat2)}</motion.p>
+      <motion.p className="bub in" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 }}>{t(P.chat3)}</motion.p>
+      <motion.span className="typing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}><b /><b /><b /></motion.span>
+    </div>
+  )
+  if (i === 1) return (
+    <div className="pv pv-doc">
+      <div className="doc-head"><strong>{t(P.doc)}</strong><span>#2026-014</span></div>
+      {[P.scope, P.time, P.price].map((r, k) => (
+        <motion.div key={k} className="doc-row" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + k * 0.35 }}>
+          <span className="doc-check">✓</span><span>{t(r)}</span>
+          <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.35 + k * 0.35, duration: 0.6 }} style={{ width: `${[78, 54, 40][k]}%` }} />
+        </motion.div>
+      ))}
+      <motion.span className="doc-btn" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5 }}>{t(P.approve)} ✓</motion.span>
+    </div>
+  )
+  if (i === 2) return (
+    <div className="pv pv-canvas">
+      <motion.div className="fr fr-desk" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}><i /><b /><b className="s" /><em /></motion.div>
+      <motion.div className="fr fr-phone" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}><i /><b /><b className="s" /><em /></motion.div>
+      <motion.div className="pin" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4 }}><span>{t(P.comment)}</span></motion.div>
+      <motion.div className="cur" initial={{ x: 40, y: 150, opacity: 0 }} animate={{ x: 150, y: 70, opacity: 1 }} transition={{ delay: 0.5, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8.5L21 10z" fill="currentColor" /></svg><span>{t(P.you)}</span>
+      </motion.div>
+    </div>
+  )
+  return (
+    <div className="pv pv-live">
+      <div className="pv-bar"><i /><i /><i /><span>seusite.com.br</span></div>
+      <div className="live-body">
+        <div className="live-hero"><b /><b className="s" /><em /></div>
+        <div className="live-grid"><i /><i /><i /></div>
+      </div>
+      <div className="live-foot">
+        <motion.span className="live-prog" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 1.4, ease: 'easeInOut' }} />
+        <motion.span className="live-badge" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7 }}><b /> {t(P.live)}</motion.span>
+      </div>
+    </div>
+  )
+}
+
+function ProcessShowcase() {
+  const { t } = useLang()
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchX = useRef<number | null>(null)
+  const DURATION = 5000
+  const n = processSteps.length
+  useEffect(() => {
+    if (paused) return
+    const id = setTimeout(() => setActive((a) => (a + 1) % n), DURATION)
+    return () => clearTimeout(id)
+  }, [active, paused, n])
+  const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
+  const go = (i: number) => { setActive((i + n) % n); setPaused(false) }
+  const st = processSteps[active]
+  return (
+    <FadeUp className="pshow">
+      <div className="pshow-list" role="tablist" onMouseLeave={() => { if (canHover()) setPaused(false) }}>
+        {processSteps.map((s, i) => (
+          <button key={i} type="button" role="tab" aria-selected={active === i} aria-label={t(s.title)} className={`pshow-item ${active === i ? 'on' : ''}`}
+            onClick={() => go(i)} onMouseEnter={() => { if (canHover()) { setActive(i); setPaused(true) } }}>
+            <span className="pshow-ic" aria-hidden>{stepIcons[i]}</span>
+            <span className="pshow-txt">
+              <small>{t(ui.process.step)} 0{i + 1}</small>
+              <strong>{t(s.title)}</strong>
+              <span className="pshow-desc">{t(s.desc)}</span>
+              <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(s.gets)}</b></span>
+            </span>
+            <span className="pshow-prog" aria-hidden>
+              {active === i && <i key={`${i}-${paused}`} className={paused ? 'full' : ''} style={{ animationDuration: `${DURATION}ms` }} />}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="pshow-detail" aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
+            <small>{t(ui.process.step)} 0{active + 1} / 0{n}</small>
+            <strong>{t(st.title)}</strong>
+            <p>{t(st.desc)}</p>
+            <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(st.gets)}</b></span>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="pshow-stage"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1)) }}>
+        <span className="pshow-num" aria-hidden>0{active + 1}</span>
+        <AnimatePresence mode="wait">
+          <motion.div key={active} className="pshow-visual" initial={{ opacity: 0, y: 20, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.98 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+            <StepVisual i={active} />
+          </motion.div>
+        </AnimatePresence>
+        <div className="pshow-nav">
+          <button type="button" aria-label="←" onClick={() => go(active - 1)}>←</button>
+          <button type="button" aria-label="→" onClick={() => go(active + 1)}>→</button>
+        </div>
+      </div>
+    </FadeUp>
+  )
+}
+
 function Process() {
   const { t } = useLang()
   return (
     <section className="section process" id="process">
       <SectionHead index={t(ui.process.index)} title={t(ui.process.title)} kicker={t(ui.process.kicker)} />
-      <ol className="steps">
-        {processSteps.map((st, i) => (
-          <FadeUp key={i} delay={i * 0.1} className="step">
-            <span className="step-n">0{i + 1}</span>
-            <h3>{t(st.title)}</h3>
-            <p>{t(st.desc)}</p>
-          </FadeUp>
-        ))}
-      </ol>
+      <ProcessShowcase />
     </section>
   )
 }
@@ -258,7 +369,8 @@ function CtaBand() {
       <FadeUp>
         <h2>{t(ui.band.title)}</h2>
         <div className="cta-band-btns">
-          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa big"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa cta-btn"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href="#contact-form" className="btn cta-btn cta-outline">{t(ui.band.start)}</a></Magnetic>
         </div>
       </FadeUp>
     </section>
@@ -373,18 +485,31 @@ function About() {
     <section className="section" id="about">
       <div className="bento">
         <FadeUp className="b-card b-photo">
-          <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+          <div className="b-photo-frame"><img src="nat-3-hd.webp" alt={t(ui.about.photoAlt)} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.src = profile.about.photo }} /></div>
+          <span className="b-spark s1" aria-hidden>✦</span><span className="b-spark s2" aria-hidden>✦</span><span className="b-spark s3" aria-hidden>✦</span>
           <div className="b-photo-cap">
-            <strong>Natalia Stelluto</strong>
-            <span><BrFlag /> {profile.role}</span>
+            <div className="b-cap-txt">
+              <strong>Natalia Stelluto</strong>
+              <span>{profile.role}</span>
+            </div>
+            <div className="b-cap-soc">
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z" /></svg></a>
+              <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" /></svg></a>
+              <a href={profile.links.figma} target="_blank" rel="noreferrer" aria-label="Figma"><svg viewBox="0 0 24 24"><path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 010-6.5zM12 2h3.5a3.25 3.25 0 010 6.5H12zM8.5 8.5H12V15H8.5a3.25 3.25 0 010-6.5zM15.5 8.5a3.25 3.25 0 110 6.5 3.25 3.25 0 010-6.5zM8.5 15H12v3.25A3.25 3.25 0 118.5 15z" /></svg></a>
+            </div>
           </div>
         </FadeUp>
 
         <FadeUp className="b-card b-intro" delay={0.05}>
           <span className="mono">{t(ui.about.index)}</span>
-          <h2>{t(profile.about.headline)}</h2>
+          <h2>{(() => { const w = t(profile.about.headline).split(' '); return <>{w.slice(0, -4).join(' ')} <span className="b-hl">{w.slice(-4).join(' ')}</span></> })()}</h2>
           <p>{t(p1)}</p>
           <p>{t(p3)}</p>
+          <ul className="b-creds">
+            <li><svg viewBox="0 0 24 24" aria-hidden><path d="M12 3l9 5-9 5-9-5 9-5zM6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5" /></svg>{t(ui.about.cred1)}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>{t(ui.about.cred2)}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>{t(ui.about.cred3)}</li>
+          </ul>
         </FadeUp>
 
         {profile.about.stats.map((st, i) => (
@@ -517,7 +642,6 @@ function ContactForm() {
   return (
     <FadeUp>
       <form className="cform" id="contact-form" onSubmit={onSubmit}>
-        <h3 className="cform-title">{t(ui.contact.formTitle)}</h3>
         <p className="cform-sub">{t(ui.contact.formSub)}</p>
         <label className="sr-only" htmlFor="cf-email">{t(ui.contact.formEmail)}</label>
         <input id="cf-email" type="email" required placeholder={t(ui.contact.formEmail)} value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -542,18 +666,23 @@ function Contact() {
   const { t } = useLang()
   return (
     <section className="contact" id="contact">
+      <div className="contact-grid">
+      <div className="contact-left">
       <span className="mono">{t(ui.contact.index)}</span>
       <h2 className="contact-title">
         <SplitReveal text={t(ui.contact.l1)} />
         <br />
         <SplitReveal text={t(ui.contact.l2)} className="serif" delay={0.15} />
       </h2>
+      <FadeUp><p className="contact-sub">{t(ui.contact.formTitle)}</p></FadeUp>
       <div className="contact-links">
         {profile.socials.map((s) => (
           <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
         ))}
       </div>
+      </div>
       <ContactForm />
+      </div>
       <footer className="footer">
         <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#B14EFF" /><Wordmark /></a>
         <div className="footer-co">

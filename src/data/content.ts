@@ -314,11 +314,11 @@ export const services: { icon: string; title: Text; desc: Text; items: Text[] }[
 ]
 
 // ✏️ Etapas do processo
-export const processSteps: { title: Text; desc: Text }[] = [
-  { title: { pt: 'Conversa', en: 'Discovery call', es: 'Conversación' }, desc: { pt: 'Entendo seu negócio, seu público e o que você quer alcançar.', en: 'I learn about your business, your audience and your goals.', es: 'Entiendo tu negocio, tu público y lo que quieres lograr.' } },
-  { title: { pt: 'Proposta', en: 'Proposal', es: 'Propuesta' }, desc: { pt: 'Você recebe escopo, prazo e valor claros, sem surpresas.', en: 'You get a clear scope, timeline and price. No surprises.', es: 'Recibes alcance, plazo y precio claros, sin sorpresas.' } },
-  { title: { pt: 'Design', en: 'Design', es: 'Diseño' }, desc: { pt: 'Crio as telas e o protótipo. Você testa, comenta e aprova.', en: 'I design the screens and prototype. You test, comment and approve.', es: 'Creo las pantallas y el prototipo. Pruebas, comentas y apruebas.' } },
-  { title: { pt: 'Entrega', en: 'Launch', es: 'Entrega' }, desc: { pt: 'Entrego os arquivos ou o site no ar, com suporte depois do lançamento.', en: 'I hand over the files or the live site, with support after launch.', es: 'Entregamos los archivos o el sitio en línea, con soporte después del lanzamiento.' } },
+export const processSteps: { title: Text; desc: Text; gets: Text }[] = [
+  { title: { pt: 'Conversa', en: 'Discovery call', es: 'Conversación' }, desc: { pt: 'Entendo seu negócio, seu público e o que você quer alcançar.', en: 'I learn about your business, your audience and your goals.', es: 'Entiendo tu negocio, tu público y lo que quieres lograr.' }, gets: { pt: 'Objetivos e público mapeados', en: 'Goals and audience mapped', es: 'Objetivos y público mapeados' } },
+  { title: { pt: 'Proposta', en: 'Proposal', es: 'Propuesta' }, desc: { pt: 'Você recebe escopo, prazo e valor claros, sem surpresas.', en: 'You get a clear scope, timeline and price. No surprises.', es: 'Recibes alcance, plazo y precio claros, sin sorpresas.' }, gets: { pt: 'Escopo, prazo e valor por escrito', en: 'Scope, timeline and price in writing', es: 'Alcance, plazo y precio por escrito' } },
+  { title: { pt: 'Design', en: 'Design', es: 'Diseño' }, desc: { pt: 'Crio as telas e o protótipo. Você testa, comenta e aprova.', en: 'I design the screens and prototype. You test, comment and approve.', es: 'Creo las pantallas y el prototipo. Pruebas, comentas y apruebas.' }, gets: { pt: 'Protótipo navegável no Figma', en: 'Clickable prototype in Figma', es: 'Prototipo navegable en Figma' } },
+  { title: { pt: 'Entrega', en: 'Launch', es: 'Entrega' }, desc: { pt: 'Entrego os arquivos ou o site no ar, com suporte depois do lançamento.', en: 'I hand over the files or the live site, with support after launch.', es: 'Entregamos los archivos o el sitio en línea, con soporte después del lanzamiento.' }, gets: { pt: 'Arquivos finais ou site no ar', en: 'Final files or live website', es: 'Archivos finales o sitio en línea' } },
 ]
 
 // ✏️ Perguntas frequentes

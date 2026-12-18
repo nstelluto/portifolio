@@ -82,6 +82,10 @@ export const ui = {
     photoAlt: { pt: 'Foto de Nat Stelluto', en: 'Photo of Nat Stelluto', es: 'Foto de Nat Stelluto' },
     hi: { pt: 'Oi!', en: 'Hi!', es: '¡Hola!' },
     from: { pt: 'Brasil', en: 'Brazil', es: 'Brasil' },
+    avail: { pt: 'Disponível para novos projetos', en: 'Available for new projects', es: 'Disponible para nuevos proyectos' },
+    cred1: { pt: 'Certificação Google UI e UX Design', en: 'Google UI & UX Design Certificate', es: 'Certificación Google UI y UX Design' },
+    cred2: { pt: 'Tecnóloga em Sistemas para Internet', en: 'Internet Systems Technologist', es: 'Tecnóloga en Sistemas para Internet' },
+    cred3: { pt: 'Remoto · Brasil e exterior', en: 'Remote · Brazil & worldwide', es: 'Remoto · Brasil y exterior' },
     skills: { pt: 'Ferramentas e habilidades', en: 'Tools & skills', es: 'Herramientas y habilidades' },
   },
   contact: {
@@ -115,6 +119,20 @@ export const ui = {
     index: { pt: '(04) — Como funciona', en: '(04) — How it works', es: '(04) — Cómo funciona' },
     title: { pt: 'Simples, do início ao fim', en: 'Simple, start to finish', es: 'Simple, de principio a fin' },
     kicker: { pt: 'Você acompanha cada etapa e aprova antes de seguir.', en: 'You follow every step and approve before we move on.', es: 'Acompañas cada etapa y apruebas antes de seguir.' },
+    gets: { pt: 'Você recebe', en: 'You get', es: 'Recibes' },
+    step: { pt: 'Etapa', en: 'Step', es: 'Etapa' },
+    chat1: { pt: 'Oi! Quero um site novo pra minha empresa.', en: 'Hi! I need a new website for my business.', es: '¡Hola! Quiero un sitio nuevo para mi empresa.' },
+    chat2: { pt: 'Que ótimo! Me conta: quem é seu público?', en: 'Great! Tell me: who is your audience?', es: '¡Genial! Cuéntame: ¿quién es tu público?' },
+    chat3: { pt: 'Pequenas empresas da região.', en: 'Small local businesses.', es: 'Pequeñas empresas de la región.' },
+    doc: { pt: 'Proposta', en: 'Proposal', es: 'Propuesta' },
+    scope: { pt: 'Escopo', en: 'Scope', es: 'Alcance' },
+    time: { pt: 'Prazo', en: 'Timeline', es: 'Plazo' },
+    price: { pt: 'Valor', en: 'Price', es: 'Precio' },
+    approve: { pt: 'Aprovar', en: 'Approve', es: 'Aprobar' },
+    you: { pt: 'Você', en: 'You', es: 'Tú' },
+    comment: { pt: 'Amei essa versão!', en: 'Love this version!', es: '¡Me encanta esta versión!' },
+    live: { pt: 'No ar', en: 'Live', es: 'En línea' },
+    publishing: { pt: 'Publicando…', en: 'Publishing…', es: 'Publicando…' },
   },
   faq: {
     index: { pt: '(07) — Dúvidas', en: '(07) — FAQ', es: '(07) — Preguntas' },
@@ -129,5 +147,6 @@ export const ui = {
   },
   band: {
     title: { pt: 'Tem uma ideia? Eu transformo em produto.', en: "Got an idea? I'll turn it into a product.", es: '¿Tienes una idea? La convierto en producto.' },
+    start: { pt: 'Começar meu projeto', en: 'Start my project', es: 'Empezar mi proyecto' },
   },
 } satisfies Record<string, Record<string, T>>
