@@ -51,9 +51,9 @@ export const ui = {
   hero: {
     cv: { pt: 'Baixar CV', en: 'Download CV', es: 'Descargar CV (EN)' },
     eyebrow: { pt: 'Natalia Stelluto · UI/UX designer e dev front-end · do Brasil para o mundo', en: 'Natalia Stelluto · UI/UX designer & front-end dev · from Brazil, working worldwide', es: 'Natalia Stelluto · diseñadora UI/UX y dev front-end · desde Brasil para todo el mundo' },
-    l1: { pt: 'Eu desenho', en: 'I design', es: 'Diseño' },
-    l2: { pt: 'e programo', en: 'and code', es: 'y programo' },
-    l3: { pt: 'seu site.', en: 'your website.', es: 'tu sitio.' },
+    l1: { pt: 'Seu projeto,', en: 'Your project,', es: 'Tu proyecto,' },
+    l2: { pt: 'do desenho', en: 'from design', es: 'del diseño' },
+    l3: { pt: 'ao código.', en: 'to code.', es: 'al código.' },
     sub: { pt: 'Crio sites, landing pages, apps e design systems que seus clientes entendem e que geram resultado. Do UX ao código, com uma só pessoa cuidando de tudo.', en: 'I create websites, landing pages, apps and design systems your customers understand and that drive results. From UX to code, with one person handling it all.', es: 'Creo sitios, landing pages, apps y design systems que tus clientes entienden y que generan resultados. Del UX al código, con una sola persona a cargo de todo.' },
     start: { pt: 'Começar meu projeto →', en: 'Start my project →', es: 'Empezar mi proyecto →' },
     see: { pt: 'Ver projetos ↓', en: 'See my work ↓', es: 'Ver proyectos ↓' },
