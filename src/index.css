@@ -125,14 +125,14 @@ a, button { cursor: pointer; }
 /* sections */
 .section { padding: clamp(64px, 6.5vw, 96px) var(--pad); }
 #design { padding-top: clamp(40px, 5vw, 72px); }
-#design > * { max-width: 1120px; margin-left: auto; margin-right: auto; }
+#design > * { max-width: none; }
 .section.dark { background: #111116; border-radius: var(--radius) var(--radius) 0 0; }
 .section-head { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 64px; }
 .section-head h2 { font-size: clamp(44px, 7vw, 110px); line-height: .95; letter-spacing: -0.05em; font-weight: 700; }
 .section-head p { color: var(--muted); font-size: 18px; max-width: 520px; }
 
 /* design grid */
-.design-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; max-width: 1120px; margin: 0 auto; }
+.design-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; max-width: none; margin: 0; }
 .design-card { display: flex; flex-direction: column; gap: 20px; transform-style: preserve-3d; }
 .design-card.wide { grid-column: span 2; }
 .design-media { position: relative; aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; }
