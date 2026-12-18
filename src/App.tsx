@@ -556,7 +556,7 @@ function Contact() {
       </div>
       <ContactForm />
       <footer className="footer">
-        <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#D4FF3F" /><Wordmark /></a>
+        <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#B14EFF" /><Wordmark /></a>
         <div className="footer-co">
           <strong>{profile.name} · CNPJ {profile.cnpj}</strong>
           <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
