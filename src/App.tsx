@@ -487,7 +487,6 @@ function About() {
         <FadeUp className="b-card b-photo">
           <div className="b-photo-frame"><img src="nat-3-hd.webp" alt={t(ui.about.photoAlt)} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.src = profile.about.photo }} /></div>
           <span className="b-spark s1" aria-hidden>✦</span><span className="b-spark s2" aria-hidden>✦</span><span className="b-spark s3" aria-hidden>✦</span>
-          <span className="b-avail-pill"><b aria-hidden />{t(ui.about.avail)}</span>
           <div className="b-photo-cap">
             <div className="b-cap-txt">
               <strong>Natalia Stelluto</strong>
