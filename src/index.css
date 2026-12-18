@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 ::selection { background: var(--accent); color: var(--ink-dark); }
 .serif { font-family: var(--display); font-style: normal; font-weight: 300; letter-spacing: -0.05em; }
 /* Títulos em Inter; texto corrido em Krub */
-h1, h2, h3, h4, .hero-title, .contact-title, .marquee span, .about-text, .stat strong, .code-name, .mock-title, .loader-count, .cform-title, .design-meta h3 { font-family: var(--display); }
+h1, h2, h3, h4, .hero-title, .contact-title, .about-text, .stat strong, .code-name, .mock-title, .loader-count, .cform-title, .design-meta h3 { font-family: var(--display); }
 .mono { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .center { display: flex; justify-content: center; margin-top: 64px; }
 
@@ -103,12 +103,13 @@ a, button { cursor: pointer; }
 .btn.ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--ink-dark); }
 .btn.big { font-size: clamp(18px, 2.4vw, 28px); padding: 22px 34px; }
 
-/* marquee */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 26px 0; background: var(--accent); color: var(--ink-dark); transform: rotate(-1.5deg) scale(1.02); }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee span { display: inline-flex; align-items: center; gap: 32px; padding-right: 32px; font-size: clamp(28px, 4vw, 56px); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
-.marquee span i { font-style: normal; font-size: .6em; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* faixa de apresentação abaixo do hero */
+.intro-strip { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; flex-wrap: wrap; margin: 0 var(--pad); padding: 28px 0; border-top: 1px solid var(--line); }
+.intro-who { display: flex; align-items: center; gap: 16px; }
+.intro-who img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-2); }
+.intro-who strong { display: block; font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.intro-who span { font-size: 15px; color: var(--muted); }
+.intro-strip p { max-width: 340px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 /* sections */
 .section { padding: clamp(80px, 10vw, 140px) var(--pad); }

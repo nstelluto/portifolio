@@ -186,15 +186,19 @@ function Hero() {
   )
 }
 
-function Marquee() {
+function IntroStrip() {
   const { t } = useLang()
-  const items = [...profile.skills, ...profile.skills]
   return (
-    <div className="marquee" aria-hidden>
-      <div className="marquee-track">
-        {items.map((s, i) => (<span key={i}>{t(s)}<i>✦</i></span>))}
+    <FadeUp className="intro-strip">
+      <div className="intro-who">
+        <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+        <div>
+          <strong>Natalia Stelluto</strong>
+          <span>{t(ui.intro.role)}</span>
+        </div>
       </div>
-    </div>
+      <p>{t(ui.intro.bio)}</p>
+    </FadeUp>
   )
 }
 
@@ -607,7 +611,7 @@ function Site() {
       {!loading && (
         <main key={lang}>
           <Hero />
-          <Marquee />
+          <IntroStrip />
           <DesignWork />
           <CodeWork />
           <Services />

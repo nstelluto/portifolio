@@ -58,6 +58,10 @@ export const ui = {
     start: { pt: 'Começar meu projeto →', en: 'Start my project →', es: 'Empezar mi proyecto →' },
     see: { pt: 'Ver projetos ↓', en: 'See my work ↓', es: 'Ver proyectos ↓' },
   },
+  intro: {
+    role: { pt: 'UI/UX Designer e Front-end', en: 'UI/UX Designer & Front-end', es: 'Diseñadora UI/UX y Front-end' },
+    bio: { pt: 'Sou designer e desenvolvedora front-end há mais de 10 anos, criando produtos digitais do conceito ao código.', en: "I've been a designer and front-end developer for over 10 years, building digital products from concept to code.", es: 'Soy diseñadora y desarrolladora front-end hace más de 10 años, creando productos digitales del concepto al código.' },
+  },
   design: {
     index: { pt: '(01) — Projetos', en: '(01) — Work', es: '(01) — Proyectos' },
     title: { pt: 'Projetos que criei', en: 'Selected work', es: 'Proyectos que creé' },
