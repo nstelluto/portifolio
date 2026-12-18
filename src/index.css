@@ -858,3 +858,20 @@ html.menu-open .floating { visibility: hidden; }
 /* Menu: link ativo em negrito com gradiente */
 .nav-link.active span[data-text], .nav-link.active span[data-text]::after { font-weight: 700; color: transparent; background: linear-gradient(90deg, #B14EFF 0%, #FF5CA8 100%); -webkit-background-clip: text; background-clip: text; }
 .mmenu-main a.active span { font-weight: 700; color: transparent; background: linear-gradient(90deg, #B14EFF 0%, #FF5CA8 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* Serviços: versão mais sóbria (não competir com o Como funciona) */
+.svc-in { background: rgba(255,255,255,.02); }
+.svc-in:hover { border-color: rgba(255,255,255,.22); transform: none; box-shadow: none; }
+.svc-stage { background: rgba(255,255,255,.015); }
+.svc-stage::before { display: none; }
+.svc-num { color: var(--muted); }
+.svc-icon { background: transparent; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.svc li { background: transparent; border-color: var(--line); color: var(--muted); }
+.svc li::before { color: var(--accent); }
+.svc-cta { border-color: var(--line); }
+.svc-cta:hover { background: transparent; border-color: var(--accent); color: #fff; }
+.sv { filter: saturate(.35) brightness(.9); opacity: .85; transition: filter .5s, opacity .5s; }
+.svc-in:hover .sv { transform: none; filter: none; opacity: 1; }
+.sv-site, .sv-code, .sv-phone { box-shadow: none; }
+.sv-dash, .sv-ds { box-shadow: none; }
+.sv-code .caret { animation: none; }
