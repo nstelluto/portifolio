@@ -359,7 +359,7 @@ a, button { cursor: pointer; }
 .faq-head { position: sticky; top: 120px; margin-bottom: 0; }
 .faq-head h2 { font-size: clamp(44px, 5.4vw, 88px); }
 .faq-head .btn { justify-self: start; margin-top: 8px; }
-.faq-head .btn.ghost { border: 1.5px solid #C77DFF; color: #D9A6FF; text-shadow: 0 0 10px rgba(199,125,255,.8); box-shadow: 0 0 14px rgba(177,78,255,.6), inset 0 0 12px rgba(177,78,255,.35); }
+.faq-head .btn.ghost { border: 1.5px solid #B86BFF; color: #CB8CFF; text-shadow: 0 0 6px rgba(199,125,255,.45); box-shadow: 0 0 8px rgba(177,78,255,.35), inset 0 0 6px rgba(177,78,255,.18); }
 .faq-head .btn.ghost:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .faq-wrap .faq { max-width: none; }
 @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } .faq-head { position: static; } }
