@@ -885,3 +885,12 @@ html.menu-open .floating { visibility: hidden; }
 .svc-in:hover .svc-cta { border-color: rgba(177,78,255,.5); }
 .svc-in:hover .svc-cta span { transform: translateX(4px); }
 @media (hover: none) { .svc-in:hover { transform: none; } }
+
+/* Sobre (desktop): foto com altura total e cards da direita centralizados na vertical */
+@media (min-width: 981px) {
+  #about .bento { grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto; }
+  .b-photo { grid-row: 1 / span 4; align-self: stretch; height: auto; min-height: clamp(600px, 48vw, 760px); }
+  .b-intro { grid-row: 2; }
+  .b-stat { grid-row: 3; }
+  .b-foot { grid-row: 5; }
+}
