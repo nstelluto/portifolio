@@ -83,7 +83,7 @@ a, button { cursor: pointer; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); margin-bottom: 32px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
-.hero-title { font-size: clamp(56px, 11vw, 190px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 700; }
+.hero-title { font-size: clamp(36px, 8vw, 136px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 700; }
 .hero-title .serif { color: var(--accent); }
 .hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 48px; flex-wrap: wrap; }
 .hero-sub { max-width: 440px; font-size: 19px; line-height: 1.5; color: var(--muted); }
