@@ -580,7 +580,7 @@ html.menu-open .floating { visibility: hidden; }
 
   /* sobre */
   .b-photo { height: 380px; max-width: none; }
-  .b-skillline p { font-size: 15px; line-height: 1.9; }
+  .b-skillline p { font-size: 15px; line-height: 1.9; margin-top: 16px; }
   .b-skillline p i.sk-dot { width: 5px; height: 5px; margin: 0 9px; }
 
   /* faq */
