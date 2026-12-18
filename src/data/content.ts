@@ -186,7 +186,7 @@ export const designProjects: DesignProject[] = [
     },
   },
   {
-    slug: 'b2brazil-pagamento', title: { pt: 'B2Brazil Modal de Pagamento', en: 'B2Brazil Payment Modal', es: 'B2Brazil Modal de Pago' }, category: 'Checkout · UI Design', url: P, cover: 'covers/payment-modal.jpg', palette: G,
+    slug: 'b2brazil-pagamento', hidden: true, title: { pt: 'B2Brazil Modal de Pagamento', en: 'B2Brazil Payment Modal', es: 'B2Brazil Modal de Pago' }, category: 'Checkout · UI Design', url: P, cover: 'covers/payment-modal.jpg', palette: G,
     description: {
       pt: 'Modal de upgrade e pagamento do plano Premium, com resumo de benefícios, cupom de desconto e escolha entre PagSeguro, Mercado Pago e PayPal.',
       en: 'Upgrade and payment modal for the Premium plan, with a benefits summary, discount coupon and a choice of PagSeguro, Mercado Pago or PayPal.',

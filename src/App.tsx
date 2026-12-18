@@ -414,7 +414,7 @@ function DesignWork() {
     <section className="section" id="design">
       <SectionHead index={t(ui.design.index)} title={t(ui.design.title)} kicker={t(ui.design.kicker)} />
       <div className="design-grid">
-        {designProjects.filter((p) => !p.hidden).map((p, i, a) => <DesignCard key={t(p.title)} p={p} i={i} wide={i % 3 === 0 || (i === a.length - 1 && i % 3 === 1)} />)}
+        {designProjects.filter((p) => !p.hidden).map((p, i) => <DesignCard key={t(p.title)} p={p} i={i} wide={false} />)}
       </div>
       <FadeUp className="center">
         <Magnetic><a href={profile.links.figma} target="_blank" rel="noreferrer" className="btn ghost">{t(ui.design.all)}</a></Magnetic>
