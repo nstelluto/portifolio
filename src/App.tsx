@@ -270,7 +270,7 @@ function StepVisual({ i }: { i: number }) {
       <motion.div className="fr fr-desk" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}><i /><b /><b className="s" /><em /></motion.div>
       <motion.div className="fr fr-phone" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}><i /><b /><b className="s" /><em /></motion.div>
       <motion.div className="pin" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4 }}><span>{t(P.comment)}</span></motion.div>
-      <motion.div className="cur" initial={{ x: 40, y: 150, opacity: 0 }} animate={{ x: 250, y: 70, opacity: 1 }} transition={{ delay: 0.5, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.div className="cur" initial={{ x: 40, y: 150, opacity: 0 }} animate={{ x: 150, y: 70, opacity: 1 }} transition={{ delay: 0.5, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
         <svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8.5L21 10z" fill="currentColor" /></svg><span>{t(P.you)}</span>
       </motion.div>
     </div>
@@ -294,38 +294,59 @@ function ProcessShowcase() {
   const { t } = useLang()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const touchX = useRef<number | null>(null)
   const DURATION = 5000
+  const n = processSteps.length
   useEffect(() => {
     if (paused) return
-    const id = setTimeout(() => setActive((a) => (a + 1) % processSteps.length), DURATION)
+    const id = setTimeout(() => setActive((a) => (a + 1) % n), DURATION)
     return () => clearTimeout(id)
-  }, [active, paused])
+  }, [active, paused, n])
+  const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
+  const go = (i: number) => { setActive((i + n) % n); setPaused(false) }
+  const st = processSteps[active]
   return (
     <FadeUp className="pshow">
-      <div className="pshow-list" role="tablist" onMouseLeave={() => setPaused(false)}>
-        {processSteps.map((st, i) => (
-          <button key={i} role="tab" aria-selected={active === i} className={`pshow-item ${active === i ? 'on' : ''}`}
-            onClick={() => setActive(i)} onMouseEnter={() => { setActive(i); setPaused(true) }}>
+      <div className="pshow-list" role="tablist" onMouseLeave={() => { if (canHover()) setPaused(false) }}>
+        {processSteps.map((s, i) => (
+          <button key={i} type="button" role="tab" aria-selected={active === i} aria-label={t(s.title)} className={`pshow-item ${active === i ? 'on' : ''}`}
+            onClick={() => go(i)} onMouseEnter={() => { if (canHover()) { setActive(i); setPaused(true) } }}>
             <span className="pshow-ic" aria-hidden>{stepIcons[i]}</span>
             <span className="pshow-txt">
               <small>{t(ui.process.step)} 0{i + 1}</small>
-              <strong>{t(st.title)}</strong>
-              <span className="pshow-desc">{t(st.desc)}</span>
-              <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(st.gets)}</b></span>
+              <strong>{t(s.title)}</strong>
+              <span className="pshow-desc">{t(s.desc)}</span>
+              <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(s.gets)}</b></span>
             </span>
             <span className="pshow-prog" aria-hidden>
-              {active === i && <motion.i key={`${i}-${paused}`} initial={{ scaleY: paused ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: paused ? 0 : DURATION / 1000, ease: 'linear' }} />}
+              {active === i && <i key={`${i}-${paused}`} className={paused ? 'full' : ''} style={{ animationDuration: `${DURATION}ms` }} />}
             </span>
           </button>
         ))}
       </div>
-      <div className="pshow-stage">
+      <div className="pshow-detail" aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>
+            <small>{t(ui.process.step)} 0{active + 1} / 0{n}</small>
+            <strong>{t(st.title)}</strong>
+            <p>{t(st.desc)}</p>
+            <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(st.gets)}</b></span>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="pshow-stage"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 45) go(active + (dx < 0 ? 1 : -1)) }}>
         <span className="pshow-num" aria-hidden>0{active + 1}</span>
         <AnimatePresence mode="wait">
           <motion.div key={active} className="pshow-visual" initial={{ opacity: 0, y: 20, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.98 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
             <StepVisual i={active} />
           </motion.div>
         </AnimatePresence>
+        <div className="pshow-nav">
+          <button type="button" aria-label="←" onClick={() => go(active - 1)}>←</button>
+          <button type="button" aria-label="→" onClick={() => go(active + 1)}>→</button>
+        </div>
       </div>
     </FadeUp>
   )
@@ -337,17 +358,6 @@ function Process() {
     <section className="section process" id="process">
       <SectionHead index={t(ui.process.index)} title={t(ui.process.title)} kicker={t(ui.process.kicker)} />
       <ProcessShowcase />
-      <div className="steps-wrap">
-        <ol className="steps">
-          {processSteps.map((st, i) => (
-            <FadeUp key={i} delay={i * 0.1} className="step">
-              <span className="step-n">0{i + 1}</span>
-              <h3>{t(st.title)}</h3>
-              <p>{t(st.desc)}</p>
-            </FadeUp>
-          ))}
-        </ol>
-      </div>
     </section>
   )
 }
