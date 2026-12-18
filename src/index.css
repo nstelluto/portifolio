@@ -190,7 +190,7 @@ a, button { cursor: pointer; }
 @media (max-width: 820px) { .stats { grid-template-columns: 1fr; } }
 
 /* contact */
-.contact { padding: clamp(96px, 14vw, 180px) var(--pad) 32px; background: var(--accent-2); background: radial-gradient(120% 120% at 0% 100%, var(--accent-3), var(--accent-2) 50%, #1a1033); }
+.contact { padding: clamp(96px, 14vw, 180px) var(--pad) 32px; background: radial-gradient(55% 60% at 100% 0%, rgba(177,78,255,.30), transparent 70%), radial-gradient(50% 55% at 0% 100%, rgba(255,92,168,.16), transparent 70%), linear-gradient(180deg, #0b0b0f 0%, #140a22 100%); border-top: 1px solid var(--line); }
 .contact .mono { color: rgba(255,255,255,.7); }
 .contact-title { font-size: clamp(56px, 11vw, 190px); line-height: .92; letter-spacing: -0.055em; margin: 32px 0 56px; }
 .contact-title .serif { color: var(--accent); }
@@ -281,7 +281,7 @@ a, button { cursor: pointer; }
 .cform textarea { border-radius: 20px; resize: vertical; min-height: 120px; }
 .cform input::placeholder, .cform textarea::placeholder { color: rgba(243,241,234,.55); }
 .cform input:focus, .cform textarea:focus { outline: none; border-color: var(--accent); background: rgba(243,241,234,.07); }
-.cform-send { border: 0; border-radius: 999px; padding: 16px 20px; font: inherit; font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #14091F; background: linear-gradient(90deg, #F3F1EA 0%, #B14EFF 100%); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.cform-send { border: 0; border-radius: 999px; padding: 16px 20px; font: inherit; font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, #5A1E96 0%, #8A2BE2 100%); cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .cform-send:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(177,78,255,.25); }
 .cform-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
 .cform-or::before, .cform-or::after { content: ''; flex: 1; height: 1px; background: rgba(243,241,234,.18); }
@@ -293,7 +293,7 @@ a, button { cursor: pointer; }
 .contact .cform-or::before, .contact .cform-or::after { background: rgba(255,255,255,.35); }
 .contact .cform input, .contact .cform textarea { background: rgba(20,9,31,.28); border-color: rgba(255,255,255,.4); }
 .contact .cform input::placeholder, .contact .cform textarea::placeholder { color: rgba(255,255,255,.72); }
-.contact .cform-wa { border-color: rgba(255,255,255,.6); }
+.contact .cform-wa { border-color: rgba(37,211,102,.7); background: rgba(37,211,102,.08); color: #fff; }
 
 /* Seção ativa no menu */
 .nav-link { position: relative; }
