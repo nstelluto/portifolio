@@ -542,6 +542,8 @@ function Contact() {
   const { t } = useLang()
   return (
     <section className="contact" id="contact">
+      <div className="contact-grid">
+      <div className="contact-left">
       <span className="mono">{t(ui.contact.index)}</span>
       <h2 className="contact-title">
         <SplitReveal text={t(ui.contact.l1)} />
@@ -553,7 +555,9 @@ function Contact() {
           <Magnetic key={s.label}><a className="btn ghost" href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a></Magnetic>
         ))}
       </div>
+      </div>
       <ContactForm />
+      </div>
       <footer className="footer">
         <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#B14EFF" /><Wordmark /></a>
         <div className="footer-co">

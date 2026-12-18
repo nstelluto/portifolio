@@ -196,6 +196,10 @@ a, button { cursor: pointer; }
 .contact-title { font-size: clamp(56px, 11vw, 190px); line-height: .92; letter-spacing: -0.055em; margin: 32px 0 56px; }
 .contact-title .serif { color: var(--accent); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 48px clamp(40px, 6vw, 96px); align-items: center; }
+.contact-grid .contact-title { font-size: clamp(52px, 7.4vw, 124px); }
+.contact-grid .cform { margin: 0; max-width: 520px; width: 100%; justify-self: end; text-align: left; }
+@media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } .contact-grid .cform { justify-self: stretch; max-width: none; } }
 .contact .btn.ghost { border-color: rgba(255,255,255,.35); }
 .footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: clamp(96px, 12vw, 160px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); font-size: 14px; color: rgba(255,255,255,.75); }
 
