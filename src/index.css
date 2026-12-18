@@ -773,3 +773,14 @@ html.menu-open .floating { visibility: hidden; }
 @keyframes sparkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(45deg); opacity: .5; } }
 @media (max-width: 600px) { .b-spark.s2 { left: -4px; } .b-spark.s3 { right: -6px; } .b-avail-pill { bottom: 100px; } }
 @media (prefers-reduced-motion: reduce) { .b-spark { animation: none; } }
+
+/* Sobre: foto em formato orgânico (blob) */
+.b-photo { --arch: 40% 60% 38% 52% / 24% 28% 30% 34%; margin-right: clamp(20px, 2.4vw, 36px); }
+.b-photo-frame { animation: blobMorph 14s ease-in-out infinite; }
+.b-photo::before { border-radius: 58% 42% 50% 44% / 28% 34% 26% 32%; transform: translate(14px, 10px) rotate(4deg); animation: blobMorph2 16s ease-in-out infinite; }
+.b-photo:hover::before { transform: translate(18px, 12px) rotate(6deg); }
+@keyframes blobMorph { 0%, 100% { border-radius: 40% 60% 38% 52% / 24% 28% 30% 34%; } 50% { border-radius: 54% 46% 48% 40% / 30% 22% 34% 28%; } }
+@keyframes blobMorph2 { 0%, 100% { border-radius: 58% 42% 50% 44% / 28% 34% 26% 32%; } 50% { border-radius: 44% 56% 40% 52% / 34% 26% 32% 24%; } }
+.b-photo-cap { left: 6px; right: 6px; bottom: 10px; }
+@media (max-width: 980px) { .b-photo { margin-right: 0; width: calc(100% - 16px); } }
+@media (prefers-reduced-motion: reduce) { .b-photo-frame, .b-photo::before { animation: none; } }
