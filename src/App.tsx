@@ -212,27 +212,6 @@ function SectionHead({ index, title, kicker }: { index: string; title: string; k
   )
 }
 
-function Services() {
-  const { t } = useLang()
-  return (
-    <section className="section" id="services">
-      <SectionHead index={t(ui.services.index)} title={t(ui.services.title)} kicker={t(ui.services.kicker)} />
-      <div className="svc-grid">
-        {services.map((sv, i) => (
-          <FadeUp key={i} delay={i * 0.08} className="svc">
-            <span className="svc-icon" aria-hidden>{sv.icon}</span>
-            <h3>{t(sv.title)}</h3>
-            <p>{t(sv.desc)}</p>
-            <ul>{sv.items.map((it, j) => <li key={j}>{t(it)}</li>)}</ul>
-            <a href="#contact-form" className="svc-cta" data-service={t(sv.title)}
-              onClick={() => window.dispatchEvent(new CustomEvent('pick-service', { detail: t(sv.title) }))}>{t(ui.services.want)}</a>
-          </FadeUp>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 const iconProps = { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 const stepIcons = [
   <svg {...iconProps}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" /><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" /></svg>,
@@ -240,6 +219,76 @@ const stepIcons = [
   <svg {...iconProps}><path d="m12 19 7-7 3 3-7 7-3-3Z" /><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z" /><path d="m2 2 7.6 7.6" /><circle cx="11" cy="11" r="2" /></svg>,
   <svg {...iconProps}><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z" /><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" /></svg>,
 ]
+
+const svcIcons = [
+  <svg {...iconProps}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" /></svg>,
+  <svg {...iconProps}><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>,
+  <svg {...iconProps}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="3.5" /><rect x="3" y="14" width="7" height="7" rx="3.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>,
+  <svg {...iconProps}><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>,
+]
+
+function SvcVisual({ i }: { i: number }) {
+  if (i === 0) return (
+    <div className="sv sv-site"><div className="sv-bar"><i /><i /><i /><span /></div>
+      <div className="sv-site-hero"><b /><b className="s" /><em /></div>
+      <div className="sv-site-row"><i /><i /><i /></div></div>
+  )
+  if (i === 1) return (
+    <div className="sv sv-app">
+      <div className="sv-phone"><span className="notch" /><b className="h" /><i /><i /><i /><em /></div>
+      <div className="sv-dash"><b /><div className="bars"><i style={{ height: '40%' }} /><i style={{ height: '70%' }} /><i style={{ height: '55%' }} /><i style={{ height: '90%' }} /><i style={{ height: '65%' }} /></div></div>
+    </div>
+  )
+  if (i === 2) return (
+    <div className="sv sv-ds">
+      <div className="sw"><i style={{ background: '#B14EFF' }} /><i style={{ background: '#8A2BE2' }} /><i style={{ background: '#E84BFF' }} /><i style={{ background: '#F3F1EA' }} /><i style={{ background: '#16131d' }} /></div>
+      <div className="ds-row"><span className="ds-btn">Button</span><span className="ds-btn ghost">Button</span><span className="ds-tg"><i /></span></div>
+      <div className="ds-row"><span className="ds-aa">Aa</span><span className="ds-chip">Tag</span><span className="ds-chip">Tag</span><span className="ds-cb">✓</span></div>
+    </div>
+  )
+  return (
+    <div className="sv sv-code"><div className="sv-bar"><i /><i /><i /><span>App.tsx</span></div>
+      <pre><code><span className="k">export</span> <span className="k">function</span> <span className="f">Hero</span>() {'{'}{'\n'}  <span className="k">return</span> ({'\n'}    &lt;<span className="t">section</span> <span className="a">className</span>=<span className="s">"hero"</span>&gt;{'\n'}      &lt;<span className="t">Title</span> /&gt;{'\n'}    &lt;/<span className="t">section</span>&gt;{'\n'}  ){'\n'}{'}'}<span className="caret" /></code></pre>
+    </div>
+  )
+}
+
+function Services() {
+  const { t } = useLang()
+  const spot = (e: { currentTarget: HTMLElement; clientX: number; clientY: number }) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+  return (
+    <section className="section" id="services">
+      <SectionHead index={t(ui.services.index)} title={t(ui.services.title)} kicker={t(ui.services.kicker)} />
+      <div className="svc-grid">
+        {services.map((sv, i) => (
+          <FadeUp key={i} delay={i * 0.08} className="svc">
+            <div className="svc-in" onMouseMove={spot}>
+              <div className="svc-stage" aria-hidden>
+                <span className="svc-num">0{i + 1}</span>
+                <SvcVisual i={i} />
+              </div>
+              <div className="svc-body">
+                <div className="svc-head">
+                  <span className="svc-icon" aria-hidden>{svcIcons[i]}</span>
+                  <h3>{t(sv.title)}</h3>
+                </div>
+                <p>{t(sv.desc)}</p>
+                <ul>{sv.items.map((it, j) => <li key={j}>{t(it)}</li>)}</ul>
+                <a href="#contact-form" className="svc-cta" data-service={t(sv.title)}
+                  onClick={() => window.dispatchEvent(new CustomEvent('pick-service', { detail: t(sv.title) }))}>{t(ui.services.want).replace(' →', '')}<span aria-hidden>→</span></a>
+              </div>
+            </div>
+          </FadeUp>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 
 function StepVisual({ i }: { i: number }) {
   const { t } = useLang()
