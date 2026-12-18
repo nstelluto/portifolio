@@ -491,7 +491,7 @@ function About() {
           <div className="b-photo-cap">
             <div className="b-cap-txt">
               <strong>Natalia Stelluto</strong>
-              <span><BrFlag /> {profile.role}</span>
+              <span>{profile.role}</span>
             </div>
             <div className="b-cap-soc">
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z" /></svg></a>
