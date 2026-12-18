@@ -241,22 +241,109 @@ const stepIcons = [
   <svg {...iconProps}><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z" /><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5" /></svg>,
 ]
 
+function StepVisual({ i }: { i: number }) {
+  const { t } = useLang()
+  const P = ui.process
+  if (i === 0) return (
+    <div className="pv pv-chat">
+      <div className="pv-bar"><i /><i /><i /><span>WhatsApp · Nat</span></div>
+      <motion.p className="bub in" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>{t(P.chat1)}</motion.p>
+      <motion.p className="bub out" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>{t(P.chat2)}</motion.p>
+      <motion.p className="bub in" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 }}>{t(P.chat3)}</motion.p>
+      <motion.span className="typing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }}><b /><b /><b /></motion.span>
+    </div>
+  )
+  if (i === 1) return (
+    <div className="pv pv-doc">
+      <div className="doc-head"><strong>{t(P.doc)}</strong><span>#2026-014</span></div>
+      {[P.scope, P.time, P.price].map((r, k) => (
+        <motion.div key={k} className="doc-row" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + k * 0.35 }}>
+          <span className="doc-check">✓</span><span>{t(r)}</span>
+          <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.35 + k * 0.35, duration: 0.6 }} style={{ width: `${[78, 54, 40][k]}%` }} />
+        </motion.div>
+      ))}
+      <motion.span className="doc-btn" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5 }}>{t(P.approve)} ✓</motion.span>
+    </div>
+  )
+  if (i === 2) return (
+    <div className="pv pv-canvas">
+      <motion.div className="fr fr-desk" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}><i /><b /><b className="s" /><em /></motion.div>
+      <motion.div className="fr fr-phone" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}><i /><b /><b className="s" /><em /></motion.div>
+      <motion.div className="pin" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.4 }}><span>{t(P.comment)}</span></motion.div>
+      <motion.div className="cur" initial={{ x: 40, y: 150, opacity: 0 }} animate={{ x: 250, y: 70, opacity: 1 }} transition={{ delay: 0.5, duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-8.5L21 10z" fill="currentColor" /></svg><span>{t(P.you)}</span>
+      </motion.div>
+    </div>
+  )
+  return (
+    <div className="pv pv-live">
+      <div className="pv-bar"><i /><i /><i /><span>seusite.com.br</span></div>
+      <div className="live-body">
+        <div className="live-hero"><b /><b className="s" /><em /></div>
+        <div className="live-grid"><i /><i /><i /></div>
+      </div>
+      <div className="live-foot">
+        <motion.span className="live-prog" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 1.4, ease: 'easeInOut' }} />
+        <motion.span className="live-badge" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7 }}><b /> {t(P.live)}</motion.span>
+      </div>
+    </div>
+  )
+}
+
+function ProcessShowcase() {
+  const { t } = useLang()
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const DURATION = 5000
+  useEffect(() => {
+    if (paused) return
+    const id = setTimeout(() => setActive((a) => (a + 1) % processSteps.length), DURATION)
+    return () => clearTimeout(id)
+  }, [active, paused])
+  return (
+    <FadeUp className="pshow">
+      <div className="pshow-list" role="tablist" onMouseLeave={() => setPaused(false)}>
+        {processSteps.map((st, i) => (
+          <button key={i} role="tab" aria-selected={active === i} className={`pshow-item ${active === i ? 'on' : ''}`}
+            onClick={() => setActive(i)} onMouseEnter={() => { setActive(i); setPaused(true) }}>
+            <span className="pshow-ic" aria-hidden>{stepIcons[i]}</span>
+            <span className="pshow-txt">
+              <small>{t(ui.process.step)} 0{i + 1}</small>
+              <strong>{t(st.title)}</strong>
+              <span className="pshow-desc">{t(st.desc)}</span>
+              <span className="pshow-gets">{t(ui.process.gets)}: <b>{t(st.gets)}</b></span>
+            </span>
+            <span className="pshow-prog" aria-hidden>
+              {active === i && <motion.i key={`${i}-${paused}`} initial={{ scaleY: paused ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: paused ? 0 : DURATION / 1000, ease: 'linear' }} />}
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="pshow-stage">
+        <span className="pshow-num" aria-hidden>0{active + 1}</span>
+        <AnimatePresence mode="wait">
+          <motion.div key={active} className="pshow-visual" initial={{ opacity: 0, y: 20, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16, scale: 0.98 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+            <StepVisual i={active} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </FadeUp>
+  )
+}
+
 function Process() {
   const { t } = useLang()
   return (
     <section className="section process" id="process">
       <SectionHead index={t(ui.process.index)} title={t(ui.process.title)} kicker={t(ui.process.kicker)} />
+      <ProcessShowcase />
       <div className="steps-wrap">
-        <motion.span className="steps-line" aria-hidden initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-15% 0px' }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} />
         <ol className="steps">
           {processSteps.map((st, i) => (
-            <FadeUp key={i} delay={0.15 + i * 0.12} className="step">
-              <span className="step-icon" aria-hidden>{stepIcons[i]}</span>
-              <span className="step-ghost" aria-hidden>0{i + 1}</span>
+            <FadeUp key={i} delay={i * 0.1} className="step">
               <span className="step-n">0{i + 1}</span>
               <h3>{t(st.title)}</h3>
               <p>{t(st.desc)}</p>
-              <div className="step-gets"><small>{t(ui.process.gets)}</small><span>{t(st.gets)}</span></div>
             </FadeUp>
           ))}
         </ol>
