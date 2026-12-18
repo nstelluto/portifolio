@@ -854,3 +854,7 @@ html.menu-open .floating { visibility: hidden; }
 .svc-stage { padding-top: 22px; }
 .svc-stage .sv { scale: .9; }
 @media (max-width: 600px) { .svc-stage { height: 190px; padding-top: 26px; } .svc-stage .sv { scale: .78; } }
+
+/* Menu: link ativo em negrito com gradiente */
+.nav-link.active span[data-text], .nav-link.active span[data-text]::after { font-weight: 700; color: transparent; background: linear-gradient(90deg, #B14EFF 0%, #FF5CA8 100%); -webkit-background-clip: text; background-clip: text; }
+.mmenu-main a.active span { font-weight: 700; color: transparent; background: linear-gradient(90deg, #B14EFF 0%, #FF5CA8 100%); -webkit-background-clip: text; background-clip: text; }
