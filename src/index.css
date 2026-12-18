@@ -198,7 +198,7 @@ a, button { cursor: pointer; }
 .contact-title .serif { color: var(--accent); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 48px clamp(40px, 6vw, 96px); align-items: center; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 48px clamp(40px, 6vw, 96px); align-items: end; }
 .contact-grid .contact-title { font-size: clamp(52px, 7.4vw, 124px); }
 .contact-grid > :last-child { display: flex; justify-content: center; }
 .contact-grid .cform { margin: 0; max-width: 480px; width: 100%; text-align: left; }
