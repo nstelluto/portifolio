@@ -106,11 +106,12 @@ a, button { cursor: pointer; }
 @keyframes float { 0%,100% { transform: translate(0,0) scale(1) } 33% { transform: translate(-6vw,8vh) scale(1.1) } 66% { transform: translate(5vw,-4vh) scale(.9) } }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background .3s, color .3s, border-color .3s; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background .3s, color .3s, border-color .3s, transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 0 28px rgba(177,78,255,.45); }
-.btn.primary:hover { background: var(--ink); }
+.btn.primary:hover { background: #8A2BE2; color: #fff; box-shadow: 0 10px 30px rgba(138,43,226,.45); }
 .btn.ghost { border: 1px solid var(--line); }
-.btn.ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--ink-dark); }
+.btn.ghost:hover { border-color: var(--accent); background: rgba(177,78,255,.14); color: #fff; }
 .btn.big { font-size: clamp(18px, 2.4vw, 28px); padding: 22px 34px; }
 
 /* faixa de apresentação abaixo do hero */
@@ -243,7 +244,7 @@ a, button { cursor: pointer; }
 /* floating buttons */
 .floating { position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 24px; }
 .fab { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.35); transition: transform .3s cubic-bezier(.16,1,.3,1); }
-.fab:hover { transform: translateY(-3px) scale(1.05); }
+.fab:hover { transform: translateY(-2px); }
 .fab-top { width: 48px; height: 48px; background: rgba(20,20,26,.8); backdrop-filter: blur(12px); color: var(--ink); font-size: 18px; }
 .fab-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
 .ring-bg { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 3; }
