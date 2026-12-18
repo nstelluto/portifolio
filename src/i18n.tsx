@@ -82,6 +82,7 @@ export const ui = {
     photoAlt: { pt: 'Foto de Nat Stelluto', en: 'Photo of Nat Stelluto', es: 'Foto de Nat Stelluto' },
     hi: { pt: 'Oi!', en: 'Hi!', es: '¡Hola!' },
     from: { pt: 'Brasil', en: 'Brazil', es: 'Brasil' },
+    avail: { pt: 'Disponível para novos projetos', en: 'Available for new projects', es: 'Disponible para nuevos proyectos' },
     cred1: { pt: 'Certificação Google UI e UX Design', en: 'Google UI & UX Design Certificate', es: 'Certificación Google UI y UX Design' },
     cred2: { pt: 'Tecnóloga em Sistemas para Internet', en: 'Internet Systems Technologist', es: 'Tecnóloga en Sistemas para Internet' },
     cred3: { pt: 'Remoto · Brasil e exterior', en: 'Remote · Brazil & worldwide', es: 'Remoto · Brasil y exterior' },

@@ -486,9 +486,17 @@ function About() {
       <div className="bento">
         <FadeUp className="b-card b-photo">
           <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+          <span className="b-avail-pill"><b aria-hidden />{t(ui.about.avail)}</span>
           <div className="b-photo-cap">
-            <strong>Natalia Stelluto</strong>
-            <span><BrFlag /> {profile.role}</span>
+            <div className="b-cap-txt">
+              <strong>Natalia Stelluto</strong>
+              <span><BrFlag /> {profile.role}</span>
+            </div>
+            <div className="b-cap-soc">
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z" /></svg></a>
+              <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" /></svg></a>
+              <a href={profile.links.figma} target="_blank" rel="noreferrer" aria-label="Figma"><svg viewBox="0 0 24 24"><path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 010-6.5zM12 2h3.5a3.25 3.25 0 010 6.5H12zM8.5 8.5H12V15H8.5a3.25 3.25 0 010-6.5zM15.5 8.5a3.25 3.25 0 110 6.5 3.25 3.25 0 010-6.5zM8.5 15H12v3.25A3.25 3.25 0 118.5 15z" /></svg></a>
+            </div>
           </div>
         </FadeUp>
 

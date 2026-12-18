@@ -741,3 +741,19 @@ html.menu-open .floating { visibility: hidden; }
 .b-stat-1 { background: linear-gradient(140deg, #3D1470 0%, #6A22B5 70%, #9A3CF0 100%); box-shadow: 0 22px 44px -22px rgba(106,34,181,.6); }
 .b-stat-2 { background: #0b0b0f; color: #fff; } .b-stat-2 > span { color: rgba(255,255,255,.65); } .b-stat-2 .stat-plus { color: var(--accent); }
 @media (max-width: 600px) { .b-photo::before { transform: translate(6px, 6px); } .b-creds li { font-size: 12.5px; } }
+
+/* Sobre: legenda da foto */
+.b-photo-cap { left: 14px; right: 14px; bottom: 14px; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 18px; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(20,10,34,.78), rgba(11,11,15,.68)); border: 1px solid rgba(177,78,255,.35); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 14px 30px rgba(11,11,15,.35); }
+.b-cap-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.b-cap-txt strong { font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.b-cap-txt span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.78); }
+.b-cap-soc { display: flex; gap: 6px; flex-shrink: 0; }
+.b-cap-soc a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff; transition: background .25s, border-color .25s, transform .25s; }
+.b-cap-soc a:hover { background: var(--accent); border-color: transparent; transform: translateY(-2px); }
+.b-cap-soc svg { width: 16px; height: 16px; fill: currentColor; }
+.b-avail-pill { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; background: rgba(255,255,255,.88); color: #0b0b0f; font-size: 12.5px; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 20px rgba(11,11,15,.18); }
+.b-avail-pill b { width: 8px; height: 8px; border-radius: 50%; background: #25D366; box-shadow: 0 0 0 0 rgba(37,211,102,.6); animation: availPulse 2s infinite; }
+@keyframes availPulse { 70% { box-shadow: 0 0 0 7px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+@media (max-width: 420px) { .b-cap-txt strong { font-size: 17px; } .b-cap-txt span { font-size: 12px; } .b-cap-soc a { width: 32px; height: 32px; } .b-cap-soc { gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .b-avail-pill b { animation: none; } }
