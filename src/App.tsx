@@ -486,11 +486,6 @@ function About() {
       <div className="bento">
         <FadeUp className="b-card b-photo">
           <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
-          <div className="b-sticker" aria-hidden>
-            <svg viewBox="0 0 120 120"><defs><path id="stk" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
-              <text><textPath href="#stk" textLength="276">{t(ui.about.sticker)}</textPath></text></svg>
-            <i>✦</i>
-          </div>
           <div className="b-photo-cap">
             <strong>Natalia Stelluto</strong>
             <span><BrFlag /> {profile.role}</span>

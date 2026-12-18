@@ -82,7 +82,6 @@ export const ui = {
     photoAlt: { pt: 'Foto de Nat Stelluto', en: 'Photo of Nat Stelluto', es: 'Foto de Nat Stelluto' },
     hi: { pt: 'Oi!', en: 'Hi!', es: '¡Hola!' },
     from: { pt: 'Brasil', en: 'Brazil', es: 'Brasil' },
-    sticker: { pt: 'UI/UX DESIGN • FRONT-END • DESDE 2019 • ', en: 'UI/UX DESIGN • FRONT-END • SINCE 2019 • ', es: 'DISEÑO UI/UX • FRONT-END • DESDE 2019 • ' },
     cred1: { pt: 'Certificação Google UX Design', en: 'Google UX Design Certificate', es: 'Certificación Google UX Design' },
     cred2: { pt: 'Tecnóloga em Sistemas para Internet', en: 'Internet Systems Technologist', es: 'Tecnóloga en Sistemas para Internet' },
     cred3: { pt: 'Remoto · Brasil e exterior', en: 'Remote · Brazil & worldwide', es: 'Remoto · Brasil y exterior' },
