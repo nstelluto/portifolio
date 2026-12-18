@@ -875,3 +875,13 @@ html.menu-open .floating { visibility: hidden; }
 .sv-site, .sv-code, .sv-phone { box-shadow: none; }
 .sv-dash, .sv-ds { box-shadow: none; }
 .sv-code .caret { animation: none; }
+
+/* Serviços: hover suave */
+.svc-in:hover { transform: translateY(-4px); border-color: rgba(177,78,255,.35); box-shadow: 0 24px 50px -30px rgba(177,78,255,.35); }
+.svc-in:hover .sv { transform: translateY(-4px); }
+.svc-icon { transition: color .3s, border-color .3s, background .3s; }
+.svc-in:hover .svc-icon { color: var(--accent); border-color: rgba(177,78,255,.45); background: rgba(177,78,255,.08); }
+.svc-in:hover .svc-num { color: #CB8CFF; }
+.svc-in:hover .svc-cta { border-color: rgba(177,78,255,.5); }
+.svc-in:hover .svc-cta span { transform: translateX(4px); }
+@media (hover: none) { .svc-in:hover { transform: none; } }
