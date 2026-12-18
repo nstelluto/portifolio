@@ -486,6 +486,11 @@ function About() {
       <div className="bento">
         <FadeUp className="b-card b-photo">
           <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+          <div className="b-sticker" aria-hidden>
+            <svg viewBox="0 0 120 120"><defs><path id="stk" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
+              <text><textPath href="#stk" textLength="276">{t(ui.about.sticker)}</textPath></text></svg>
+            <i>✦</i>
+          </div>
           <div className="b-photo-cap">
             <strong>Natalia Stelluto</strong>
             <span><BrFlag /> {profile.role}</span>
@@ -494,9 +499,14 @@ function About() {
 
         <FadeUp className="b-card b-intro" delay={0.05}>
           <span className="mono">{t(ui.about.index)}</span>
-          <h2>{t(profile.about.headline)}</h2>
+          <h2>{(() => { const w = t(profile.about.headline).split(' '); return <>{w.slice(0, -4).join(' ')} <span className="b-hl">{w.slice(-4).join(' ')}</span></> })()}</h2>
           <p>{t(p1)}</p>
           <p>{t(p3)}</p>
+          <ul className="b-creds">
+            <li><svg viewBox="0 0 24 24" aria-hidden><path d="M12 3l9 5-9 5-9-5 9-5zM6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5" /></svg>{t(ui.about.cred1)}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>{t(ui.about.cred2)}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>{t(ui.about.cred3)}</li>
+          </ul>
         </FadeUp>
 
         {profile.about.stats.map((st, i) => (
