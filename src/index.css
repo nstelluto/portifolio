@@ -328,7 +328,9 @@ a, button { cursor: pointer; }
 .cta-band { margin: 0 var(--pad) clamp(80px, 10vw, 140px); padding: clamp(48px, 7vw, 96px); border-radius: var(--radius); background: linear-gradient(120deg, #3D1470 0%, #5A1E96 55%, #C23BEB 100%); text-align: center; }
 .cta-band h2 { font-size: clamp(32px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; max-width: 900px; margin: 0 auto 32px; }
 .cta-band-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.cta-band .btn.ghost { display: inline-flex; align-items: center; gap: 8px; }
+.btn.wa { background: #25D366; color: #062B16; box-shadow: 0 10px 30px rgba(37,211,102,.35); }
+.btn.wa:hover { background: #1EBE5A; }
+.btn.wa svg { width: 1em; height: 1em; }
 
 /* FAQ */
 .faq { max-width: 900px; border-top: 1px solid var(--line); }
@@ -357,6 +359,8 @@ a, button { cursor: pointer; }
 .faq-head { position: sticky; top: 120px; margin-bottom: 0; }
 .faq-head h2 { font-size: clamp(44px, 5.4vw, 88px); }
 .faq-head .btn { justify-self: start; margin-top: 8px; }
+.faq-head .btn.ghost { border-color: var(--accent); color: var(--accent); }
+.faq-head .btn.ghost:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .faq-wrap .faq { max-width: none; }
 @media (max-width: 900px) { .faq-wrap { grid-template-columns: 1fr; } .faq-head { position: static; } }
 
@@ -434,7 +438,7 @@ a, button { cursor: pointer; }
 .b-skillline p { min-width: 0; }
 .b-skillline .sk { white-space: nowrap; transition: color .2s; }
 .b-skillline .sk:hover { color: #5A1E96; }
-.b-skillline p i { font-style: normal; color: #C23BEB; margin: 0 12px; font-size: .7em; vertical-align: middle; }
+.b-skillline p i.sk-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin: 0 14px; vertical-align: middle; }
 .b-availline { display: flex; align-items: center; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(11,11,15,.12); }
 .b-availline p { margin: 0; flex: 1; color: #55545c; font-size: 16px; line-height: 1.5; }
 .b-availline .b-dot { flex: none; margin-left: 6px; }

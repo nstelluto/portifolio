@@ -258,8 +258,7 @@ function CtaBand() {
       <FadeUp>
         <h2>{t(ui.band.title)}</h2>
         <div className="cta-band-btns">
-          <Magnetic><a href="#contact-form" className="btn primary">{t(ui.hero.start)}</a></Magnetic>
-          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn ghost"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa big"><WaIcon /> WhatsApp</a></Magnetic>
         </div>
       </FadeUp>
     </section>
@@ -403,7 +402,7 @@ function About() {
             </div>
             <p>
               {profile.skills.map((sk, i) => (
-                <span key={t(sk)}><span className="sk">{t(sk)}</span>{i < profile.skills.length - 1 && <i aria-hidden>✦</i>}{' '}</span>
+                <span key={t(sk)}><span className="sk">{t(sk)}{i < profile.skills.length - 1 && <i aria-hidden className="sk-dot" />}</span>{' '}</span>
               ))}
             </p>
           </div>
