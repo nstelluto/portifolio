@@ -115,6 +115,7 @@ export const ui = {
     index: { pt: '(04) — Como funciona', en: '(04) — How it works', es: '(04) — Cómo funciona' },
     title: { pt: 'Simples, do início ao fim', en: 'Simple, start to finish', es: 'Simple, de principio a fin' },
     kicker: { pt: 'Você acompanha cada etapa e aprova antes de seguir.', en: 'You follow every step and approve before we move on.', es: 'Acompañas cada etapa y apruebas antes de seguir.' },
+    gets: { pt: 'Você recebe', en: 'You get', es: 'Recibes' },
   },
   faq: {
     index: { pt: '(07) — Dúvidas', en: '(07) — FAQ', es: '(07) — Preguntas' },

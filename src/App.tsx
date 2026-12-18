@@ -246,16 +246,21 @@ function Process() {
   return (
     <section className="section process" id="process">
       <SectionHead index={t(ui.process.index)} title={t(ui.process.title)} kicker={t(ui.process.kicker)} />
-      <ol className="steps">
-        {processSteps.map((st, i) => (
-          <FadeUp key={i} delay={i * 0.1} className="step">
-            <span className="step-icon" aria-hidden>{stepIcons[i]}<b>0{i + 1}</b></span>
-            <span className="step-n">0{i + 1}</span>
-            <h3>{t(st.title)}</h3>
-            <p>{t(st.desc)}</p>
-          </FadeUp>
-        ))}
-      </ol>
+      <div className="steps-wrap">
+        <motion.span className="steps-line" aria-hidden initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: '-15% 0px' }} transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} />
+        <ol className="steps">
+          {processSteps.map((st, i) => (
+            <FadeUp key={i} delay={0.15 + i * 0.12} className="step">
+              <span className="step-icon" aria-hidden>{stepIcons[i]}</span>
+              <span className="step-ghost" aria-hidden>0{i + 1}</span>
+              <span className="step-n">0{i + 1}</span>
+              <h3>{t(st.title)}</h3>
+              <p>{t(st.desc)}</p>
+              <div className="step-gets"><small>{t(ui.process.gets)}</small><span>{t(st.gets)}</span></div>
+            </FadeUp>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
