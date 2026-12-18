@@ -8,8 +8,8 @@ export default function DesignCard({ p, i, wide }: { p: DesignProject; i: number
   const title = t(p.title)
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
-  const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 150, damping: 15 })
-  const ry = useSpring(useTransform(mx, [0, 1], [-8, 8]), { stiffness: 150, damping: 15 })
+  const rx = useSpring(useTransform(my, [0, 1], [2.5, -2.5]), { stiffness: 60, damping: 20 })
+  const ry = useSpring(useTransform(mx, [0, 1], [-2.5, 2.5]), { stiffness: 60, damping: 20 })
   const glowX = useTransform(mx, (v) => `${v * 100}%`)
   const glowY = useTransform(my, (v) => `${v * 100}%`)
 
