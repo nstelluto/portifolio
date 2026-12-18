@@ -420,6 +420,9 @@ a, button { cursor: pointer; }
 .btn.wa { background: #25D366; color: #062B16; box-shadow: 0 10px 30px rgba(37,211,102,.35); }
 .btn.wa:hover { background: #1EBE5A; }
 .btn.wa svg { width: 1em; height: 1em; }
+.btn.cta-btn { font-size: 16px; padding: 15px 28px; }
+.btn.cta-outline { border: 1.5px solid #fff; color: #fff; background: transparent; }
+.btn.cta-outline:hover { background: rgba(255,255,255,.12); }
 
 /* FAQ */
 .faq { max-width: 900px; border-top: 1px solid var(--line); }

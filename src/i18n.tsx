@@ -143,5 +143,6 @@ export const ui = {
   },
   band: {
     title: { pt: 'Tem uma ideia? Eu transformo em produto.', en: "Got an idea? I'll turn it into a product.", es: '¿Tienes una idea? La convierto en producto.' },
+    start: { pt: 'Começar meu projeto', en: 'Start my project', es: 'Empezar mi proyecto' },
   },
 } satisfies Record<string, Record<string, T>>

@@ -359,7 +359,8 @@ function CtaBand() {
       <FadeUp>
         <h2>{t(ui.band.title)}</h2>
         <div className="cta-band-btns">
-          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa big"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa cta-btn"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href="#contact-form" className="btn cta-btn cta-outline">{t(ui.band.start)}</a></Magnetic>
         </div>
       </FadeUp>
     </section>
