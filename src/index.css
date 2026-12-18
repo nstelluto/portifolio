@@ -704,7 +704,7 @@ html.menu-open .floating { visibility: hidden; }
   .btn.big { font-size: 17px; padding: 16px 28px; }
 
   /* sobre */
-  .b-photo { height: 380px; max-width: none; }
+  .b-photo { height: 460px; max-width: none; }
   .b-skillline p { font-size: 15px; line-height: 1.9; margin-top: 16px; }
   .b-skillline p i.sk-dot { width: 5px; height: 5px; margin: 0 9px; }
 
@@ -757,3 +757,19 @@ html.menu-open .floating { visibility: hidden; }
 @keyframes availPulse { 70% { box-shadow: 0 0 0 7px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
 @media (max-width: 420px) { .b-cap-txt strong { font-size: 17px; } .b-cap-txt span { font-size: 12px; } .b-cap-soc a { width: 32px; height: 32px; } .b-cap-soc { gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .b-avail-pill b { animation: none; } }
+
+/* Sobre: foto em formato de arco, mais divertido */
+.b-photo { --arch: 999px 999px 28px 28px; border-radius: var(--arch); }
+.b-photo-frame { position: absolute; inset: 0; border-radius: var(--arch); overflow: hidden; background: #d9cfe8; }
+.b-photo-frame img { border-radius: 0; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.b-photo:hover .b-photo-frame img { transform: scale(1.04); }
+.b-photo::before { border-radius: var(--arch); inset: 0; background: linear-gradient(160deg, #B14EFF 0%, #E84BFF 55%, #FFB86B 100%); opacity: .9; transform: translate(12px, 12px); }
+.b-photo:hover::before { transform: translate(16px, 16px) rotate(1deg); }
+.b-avail-pill { top: auto; bottom: 108px; left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 1; }
+.b-spark { position: absolute; z-index: 2; color: #B14EFF; pointer-events: none; animation: sparkle 3.2s ease-in-out infinite; }
+.b-spark.s1 { top: 6%; right: -6px; font-size: 30px; }
+.b-spark.s2 { top: 20%; left: -14px; font-size: 18px; color: #E84BFF; animation-delay: .8s; }
+.b-spark.s3 { bottom: 34%; right: -16px; font-size: 14px; color: #3D1470; animation-delay: 1.6s; }
+@keyframes sparkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(45deg); opacity: .5; } }
+@media (max-width: 600px) { .b-spark.s2 { left: -4px; } .b-spark.s3 { right: -6px; } .b-avail-pill { bottom: 100px; } }
+@media (prefers-reduced-motion: reduce) { .b-spark { animation: none; } }
