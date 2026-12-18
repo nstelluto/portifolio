@@ -9,6 +9,7 @@ import Cursor from './components/Cursor'
 import Magnetic from './components/Magnetic'
 import DesignCard from './components/DesignCard'
 import Floating from './components/Floating'
+import HeroReel from './components/HeroReel'
 import CaseModal from './components/CaseModal'
 import { clients, testimonials } from './data/content'
 import { lockScroll, setLenis } from './lib/scroll'
@@ -158,13 +159,10 @@ function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
   return (
     <section className="hero" id="top" ref={ref}>
-      <div className="blobs" aria-hidden>
-        <span className="blob b1" /><span className="blob b2" /><span className="blob b3" />
-      </div>
+      <HeroReel />
+      <div className="hero-shade" aria-hidden />
       <motion.div className="hero-inner" style={{ y, scale, opacity }}>
-        <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
-          <BrFlag /> {t(ui.hero.eyebrow)}
-        </motion.p>
+        <div className="hero-main">
         <h1 className="hero-title">
           <SplitReveal text={t(ui.hero.l1)} />
           <br />
@@ -181,20 +179,26 @@ function Hero() {
             </div>
           </FadeUp>
         </div>
+        </div>
+        <IntroStrip />
       </motion.div>
     </section>
   )
 }
 
-function Marquee() {
+function IntroStrip() {
   const { t } = useLang()
-  const items = [...profile.skills, ...profile.skills]
   return (
-    <div className="marquee" aria-hidden>
-      <div className="marquee-track">
-        {items.map((s, i) => (<span key={i}>{t(s)}<i>✦</i></span>))}
+    <FadeUp className="intro-strip">
+      <div className="intro-who">
+        <img src={profile.about.photo} alt={t(ui.about.photoAlt)} />
+        <div>
+          <strong>Natalia Stelluto</strong>
+          <span>{t(ui.intro.role)}</span>
+        </div>
       </div>
-    </div>
+      <p>{t(ui.intro.bio)}</p>
+    </FadeUp>
   )
 }
 
@@ -254,8 +258,7 @@ function CtaBand() {
       <FadeUp>
         <h2>{t(ui.band.title)}</h2>
         <div className="cta-band-btns">
-          <Magnetic><a href="#contact-form" className="btn primary">{t(ui.hero.start)}</a></Magnetic>
-          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn ghost"><WaIcon /> WhatsApp</a></Magnetic>
+          <Magnetic><a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="btn wa big"><WaIcon /> WhatsApp</a></Magnetic>
         </div>
       </FadeUp>
     </section>
@@ -399,7 +402,7 @@ function About() {
             </div>
             <p>
               {profile.skills.map((sk, i) => (
-                <span key={t(sk)}><span className="sk">{t(sk)}</span>{i < profile.skills.length - 1 && <i aria-hidden>✦</i>}{' '}</span>
+                <span key={t(sk)}><span className="sk">{t(sk)}{i < profile.skills.length - 1 && <i aria-hidden className="sk-dot" />}</span>{' '}</span>
               ))}
             </p>
           </div>
@@ -552,7 +555,7 @@ function Contact() {
       </div>
       <ContactForm />
       <footer className="footer">
-        <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#D4FF3F" /><Wordmark /></a>
+        <a href="#top" className="footer-logo" aria-label="Stelluto Design"><LogoMark size={40} dot="#B14EFF" /><Wordmark /></a>
         <div className="footer-co">
           <strong>{profile.name} · CNPJ {profile.cnpj}</strong>
           <span className="footer-loc"><BrFlag /> {t(ui.contact.location)}</span>
@@ -607,7 +610,6 @@ function Site() {
       {!loading && (
         <main key={lang}>
           <Hero />
-          <Marquee />
           <DesignWork />
           <CodeWork />
           <Services />

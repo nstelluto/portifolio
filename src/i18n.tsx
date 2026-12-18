@@ -51,12 +51,16 @@ export const ui = {
   hero: {
     cv: { pt: 'Baixar CV', en: 'Download CV', es: 'Descargar CV (EN)' },
     eyebrow: { pt: 'Natalia Stelluto · UI/UX designer e dev front-end · do Brasil para o mundo', en: 'Natalia Stelluto · UI/UX designer & front-end dev · from Brazil, working worldwide', es: 'Natalia Stelluto · diseñadora UI/UX y dev front-end · desde Brasil para todo el mundo' },
-    l1: { pt: 'Seu projeto,', en: 'Your project,', es: 'Tu proyecto,' },
-    l2: { pt: 'bem desenhado', en: 'beautifully designed', es: 'bien diseñado' },
-    l3: { pt: 'e no ar.', en: 'and live.', es: 'y en línea.' },
-    sub: { pt: 'Crio sites, landing pages, apps e design systems que seus clientes entendem e que geram resultado. Do UX ao código, com uma só pessoa cuidando de tudo.', en: 'I create websites, landing pages, apps and design systems your customers understand and that drive results. From UX to code, with one person handling it all.', es: 'Creo sitios, landing pages, apps y design systems que tus clientes entienden y que generan resultados. Del UX al código, con una sola persona a cargo de todo.' },
+    l1: { pt: 'Design e código', en: 'Custom design', es: 'Diseño y código' },
+    l2: { pt: 'sob medida', en: 'and code', es: 'a medida' },
+    l3: { pt: 'para web e apps.', en: 'for web & apps.', es: 'para web y apps.' },
+    sub: { pt: 'Soluções que transformam necessidades de negócio em experiências claras, intuitivas e com personalidade.', en: 'Solutions that turn business needs into clear, intuitive experiences with personality.', es: 'Soluciones que transforman necesidades de negocio en experiencias claras, intuitivas y con personalidad.' },
     start: { pt: 'Começar meu projeto →', en: 'Start my project →', es: 'Empezar mi proyecto →' },
     see: { pt: 'Ver projetos ↓', en: 'See my work ↓', es: 'Ver proyectos ↓' },
+  },
+  intro: {
+    role: { pt: 'UI/UX Designer e Front-end', en: 'UI/UX Designer & Front-end', es: 'Diseñadora UI/UX y Front-end' },
+    bio: { pt: 'Sou designer e desenvolvedora front-end há mais de 10 anos, criando produtos digitais do conceito ao código.', en: "I've been a designer and front-end developer for over 10 years, building digital products from concept to code.", es: 'Soy diseñadora y desarrolladora front-end hace más de 10 años, creando productos digitales del concepto al código.' },
   },
   design: {
     index: { pt: '(01) — Projetos', en: '(01) — Work', es: '(01) — Proyectos' },
