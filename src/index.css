@@ -539,3 +539,59 @@ a, button { cursor: pointer; }
 .quote-by strong { color: var(--ink); font-size: 16px; }
 
 html.menu-open .floating { visibility: hidden; }
+
+/* ===== Ajustes finos para celular ===== */
+@media (max-width: 600px) {
+  :root { --radius: 20px; --pad: 20px; }
+  .section { padding-top: 64px; padding-bottom: 64px; }
+  .section-head { gap: 10px; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(36px, 10.5vw, 44px); line-height: 1; }
+  .section-head p { font-size: 16px; line-height: 1.5; }
+  .mono { font-size: 11px; }
+
+  /* hero */
+  .hero { padding-top: 112px; padding-bottom: 28px; }
+  .hero-sub { font-size: 16px; }
+  .hero-bottom { gap: 22px; }
+  .hero-bottom > * { width: 100%; }
+  .hero-ctas { width: 100%; flex-direction: column; }
+  .hero-ctas > * { width: 100%; }
+  .hero-ctas .btn { width: 100%; justify-content: center; padding: 15px 20px; }
+  .intro-strip { margin-top: 36px; padding-top: 22px; gap: 14px; }
+  .intro-who img { width: 52px; height: 52px; }
+  .intro-strip p { font-size: 14px; max-width: none; }
+  #design { padding-top: 32px; }
+
+  /* projetos */
+  .design-grid { gap: 36px; }
+  .design-card { gap: 14px; }
+  .design-meta { gap: 10px; }
+  .design-meta h3 { font-size: 21px; margin-bottom: 4px; }
+  .design-meta p { font-size: 15px; }
+  .pill { font-size: 12px; padding: 6px 12px; }
+
+  /* serviços, etapas e faixa */
+  .svc { padding: 22px; gap: 10px; }
+  .svc h3 { font-size: 21px; }
+  .steps { gap: 28px; }
+  .cta-band { margin-bottom: 64px; padding: 36px 22px; }
+  .cta-band h2 { font-size: 30px; margin-bottom: 24px; }
+  .btn.big { font-size: 17px; padding: 16px 28px; }
+
+  /* sobre */
+  .b-photo { height: 380px; max-width: none; }
+  .b-skillline p { font-size: 15px; line-height: 1.9; }
+  .b-skillline p i.sk-dot { width: 5px; height: 5px; margin: 0 9px; }
+
+  /* faq */
+  .faq-head h2 { font-size: clamp(36px, 10.5vw, 44px); }
+
+  /* contato */
+  .contact { padding-top: 72px; }
+  .contact-grid { gap: 40px; }
+  .contact-grid .contact-title { font-size: clamp(42px, 12vw, 52px); margin: 18px 0 12px; }
+  .contact-sub { font-size: 19px; margin-bottom: 24px; }
+  .contact-links { gap: 8px; }
+  .contact-links .btn { padding: 10px 16px; font-size: 14px; }
+  .footer { margin-top: 64px; }
+}
