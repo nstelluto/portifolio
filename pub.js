@@ -1,0 +1,10 @@
+window.B={};
+B.zz=ms=>new Promise(r=>setTimeout(r,ms));
+B.set=(e,v)=>{const p=e.tagName=='TEXTAREA'?HTMLTextAreaElement:HTMLInputElement;Object.getOwnPropertyDescriptor(p.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))};
+B.inp=p=>[...document.querySelectorAll('input,textarea')].find(e=>(e.placeholder||'').startsWith(p)||e.id==p);
+B.btn=(t,last)=>{const b=[...document.querySelectorAll('button')].filter(b=>(b.getAttribute('aria-label')||b.innerText).trim().startsWith(t));return last?b[b.length-1]:b[0]};
+B.key=(e,k)=>['keydown','keypress','keyup'].forEach(t=>e.dispatchEvent(new KeyboardEvent(t,{key:k,code:k,keyCode:k=='Enter'?13:0,which:k=='Enter'?13:0,bubbles:true})));
+B.files=async(names)=>{const f=[];for(const n of names){const r=await fetch(B.R+n+'.jpg');if(!r.ok)throw Error(n+r.status);f.push(new File([await r.blob()],n+'.jpg',{type:'image/jpeg'}))}return f};
+B.put=(i,f)=>{const d=new DataTransfer();f.forEach(x=>d.items.add(x));i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))};
+B.start=async k=>{B.k=k;B.d=B.D[k];const f=await B.files(B.d.im);let cap=null;const o=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type==='file'){cap=this;return}return o.call(this)};B.btn('Add an Image').click();await B.zz(900);HTMLInputElement.prototype.click=o;B.put(cap||document.querySelector('input[type=file]'),f);return f.length};
+B.imgs=()=>[...document.querySelectorAll('img')].filter(i=>i.naturalWidth>2000).length;

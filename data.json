@@ -1,0 +1,447 @@
+{
+ "amfrota": {
+  "t": "AmFrota | Fleet Fueling Mobile App, UI/UX",
+  "x": "AmFrota is a mobile app for company fleets. The driver pays for fuel with company credit using a QR code, and the gas station attendant reads the code, fills in the pump data and waits for approval.\n\nThe hard part is that two people with different needs use the same app at the same time. So each one has a separate path, with short screens and one main action at a time.\n\nPT: Aplicativo para abastecimento de frotas, com fluxos separados para motorista e frentista, pagamento por QR code, identidade visual e biblioteca de elementos.\n\nWhich path would you test first, the driver or the attendant? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Mobile app for fleet fueling: QR code payment, separate flows for drivers and attendants, visual identity and UI in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "mobile app",
+   "app design",
+   "fintech",
+   "QR code",
+   "user flow",
+   "visual identity",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Design de interações",
+   "Marca"
+  ],
+  "im": [
+   "amfrota-1",
+   "amfrota-2",
+   "amfrota-3",
+   "amfrota-4",
+   "amfrota-5",
+   "amfrota-6"
+  ]
+ },
+ "egames": {
+  "t": "eGames | Gaming Community Website and App, UI/UX",
+  "x": "eGames is a community for people who play: news, championships, profiles and chat in one place. The project goes from the wireframe to the final landing page, plus the mobile app.\n\nPT: Site e aplicativo para uma comunidade de games, do wireframe à interface final, em desktop e no celular.\n\nWhich screen is your favorite? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Website and mobile app for a gaming community, from wireframe to final interface. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "gaming",
+   "mobile app",
+   "landing page",
+   "wireframe",
+   "Web Design",
+   "dark mode",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "egames-1",
+   "egames-2",
+   "egames-3",
+   "egames-4",
+   "egames-5",
+   "egames-6"
+  ]
+ },
+ "safepay": {
+  "t": "B2BSafePay | Landing Page for Secure B2B Payments",
+  "x": "Paying a company you have never met, in another country, takes trust. This landing page for B2BSafePay explains how the money is protected, how much it costs and what people usually ask. There are two color versions and a contact page.\n\nPT: Landing page do B2BSafePay, solução de pagamento seguro para negociações entre empresas, em duas versões de cor, com página de contato.\n\nBlue or green? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Landing page for B2BSafePay, a secure payment service for business deals, in two color versions. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "landing page",
+   "Web Design",
+   "fintech",
+   "payment",
+   "b2b",
+   "Website",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "safepay-1",
+   "safepay-2",
+   "safepay-3"
+  ]
+ },
+ "plans": {
+  "t": "B2Brazil Plans | Pricing Page, UI/UX",
+  "x": "A pricing page has one job: help people choose. This page for B2Brazil, a B2B marketplace, puts plans, credits and extra services in one place that is easy to compare. Here you can see two versions of the layout.\n\nPT: Nova página de planos da B2Brazil, com as opções de assinatura apresentadas de forma clara e comparável, em duas versões.\n\nWhich version makes the choice easier for you? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Pricing page for B2Brazil, a B2B marketplace: plans, credits and extra services, easy to compare. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "pricing page",
+   "pricing",
+   "Web Design",
+   "SaaS",
+   "b2b",
+   "marketplace",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "plans-1",
+   "plans-2",
+   "plans-3"
+  ]
+ },
+ "negoc": {
+  "t": "B2Brazil Negotiation Center | Dashboard and Chat, UI/UX",
+  "x": "Sellers on B2Brazil receive requests from many countries. The Negotiation Center brings requests, buyer details and chat to the same screen, with filters, labels and clear states for each deal. The project also includes the seller profile flow and the sales offers page.\n\nPT: Central de negociações e dashboard da B2Brazil, com filtros, chat, avaliação de propostas, edição de perfil e ofertas de venda.\n\nWhat would you change in this inbox? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Negotiation center and dashboard for B2Brazil: requests, filters, chat, profile and sales offers. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "dashboard",
+   "chat",
+   "web app",
+   "b2b",
+   "marketplace",
+   "SaaS",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "negoc-1",
+   "negoc-2",
+   "negoc-3",
+   "negoc-4",
+   "negoc-5",
+   "negoc-6"
+  ]
+ },
+ "newplan": {
+  "t": "B2Brazil Onboarding | New Plan Flow, UI/UX",
+  "x": "What happens right after someone pays? This flow welcomes companies that bought a B2Brazil plan, shows what changes for them and helps them book a talk with the account manager. The project also covers the reminders sent before the plan ends.\n\nPT: Fluxo de boas-vindas para quem compra um plano da B2Brazil, em desktop e no celular, com agendamento de conversa e avisos de vencimento.\n\nHow many steps is too many in an onboarding? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Onboarding flow for new B2Brazil plans, desktop and mobile, with scheduling and renewal reminders. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "onboarding",
+   "modal",
+   "user flow",
+   "SaaS",
+   "b2b",
+   "web app",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "newplan-1",
+   "newplan-2",
+   "newplan-3",
+   "newplan-4"
+  ]
+ },
+ "premium": {
+  "t": "B2Brazil Premium and Premium Plus | Plan Pages, UI/UX",
+  "x": "Two plan pages for companies that want to sell abroad with B2Brazil. They share the same structure, and color tells them apart: purple for Premium, gold for Premium Plus.\n\nPT: Páginas dos planos Premium e Premium Plus da B2Brazil, com os benefícios de cada assinatura.\n\nDoes the color help you remember each plan? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Plan pages for B2Brazil Premium and Premium Plus: one structure, two colors. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "landing page",
+   "Web Design",
+   "pricing",
+   "SaaS",
+   "b2b",
+   "Website",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "premium-1",
+   "premium-2"
+  ]
+ },
+ "notif": {
+  "t": "B2Brazil Emails | Onboarding and Transactional Series",
+  "x": "Emails are part of the product too. This series for B2Brazil covers welcome messages, email confirmation, quotes, qualified suppliers and tips to close more deals. I worked on the layout and on the words.\n\nPT: Série de e-mails de boas-vindas, cadastro, cotações e dicas da B2Brazil, com layout e textos (UX writing).\n\nWhich email would you open first? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Onboarding and transactional email series for B2Brazil: layout and UX writing. Designed in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "email design",
+   "newsletter",
+   "UX writing",
+   "onboarding",
+   "b2b",
+   "email marketing",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "notif-1",
+   "notif-2",
+   "notif-3",
+   "notif-4",
+   "notif-5"
+  ]
+ },
+ "modal": {
+  "t": "B2Brazil Checkout | Payment Modal, UI/UX",
+  "x": "An upgrade should not take people away from what they were doing. In this modal, the benefits, the price, the coupon and the payment options (PagSeguro, Mercado Pago and PayPal) fit in the same window. On mobile there are two layouts: payment first or benefits first.\n\nPT: Modal de upgrade e pagamento do plano Premium da B2Brazil, com benefícios, cupom de desconto e escolha da forma de pagamento.\n\nPayment first or benefits first? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Upgrade and payment modal for the B2Brazil Premium plan, desktop and mobile. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "checkout",
+   "payment",
+   "modal",
+   "SaaS",
+   "b2b",
+   "mobile",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "modal-1",
+   "modal-2"
+  ]
+ },
+ "instit": {
+  "t": "B2Brazil Institutional Pages | Web Design, UI/UX",
+  "x": "Two pages of the B2Brazil website: one presents the spaces where companies can advertise, the other is a site map organized by category.\n\nPT: Páginas institucionais da B2Brazil: Anuncie conosco e Mapa do site.\n\nWhat do you look for first on a page like this? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Institutional pages for B2Brazil: advertise with us and site map. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "Web Design",
+   "landing page",
+   "sitemap",
+   "b2b",
+   "Website",
+   "marketplace",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "instit-1",
+   "instit-2"
+  ]
+ },
+ "mix": {
+  "t": "B2Brazil Categories | Marketplace Page, UI/UX",
+  "x": "This is where buyers start to look for suppliers on B2Brazil. The page shows the main sectors, the other segments and a form for people who prefer to describe what they need. Desktop and mobile.\n\nPT: Páginas de setores e categorias da B2Brazil, em desktop e no celular, com filtros e formulário de pedido.\n\nDo you browse categories or go straight to search? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Sectors and categories pages for the B2Brazil marketplace, desktop and mobile. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "Web Design",
+   "marketplace",
+   "categories",
+   "e-commerce",
+   "b2b",
+   "responsive",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "mix-1",
+   "mix-2",
+   "mix-3"
+  ]
+ },
+ "header": {
+  "t": "B2Brazil New Header | Mega Menu Design, UI/UX",
+  "x": "B2Brazil has many products and services, and the menu has to make room for all of them. This project reorganizes the navigation with a mega menu for categories and a panel for each service, plan and type of user.\n\nPT: Novo header e menu de navegação da B2Brazil, com a arquitetura de informação reorganizada.\n\nMega menu or simple list? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "New header and mega menu for the B2Brazil marketplace. Information architecture and UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "navigation",
+   "menu",
+   "mega menu",
+   "information architecture",
+   "Web Design",
+   "b2b",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "header-1",
+   "header-2",
+   "header-3",
+   "header-4"
+  ]
+ },
+ "gads": {
+  "t": "B2Brazil Google Ads | Banner Campaigns, Visual Design",
+  "x": "Display banners for B2Brazil in Portuguese, English and Spanish: plans, exports, furniture, cosmetics and fashion. The ideas were adapted to square, horizontal and vertical formats.\n\nPT: Banners de Google Ads da B2Brazil, em três idiomas e três formatos.\n\nWhich one would make you stop and click? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Google Ads banner campaigns for B2Brazil, in three languages and three formats. Visual design in Figma.",
+  "g": [
+   "banner",
+   "Google Ads",
+   "ads",
+   "Advertising",
+   "campaign",
+   "graphic design",
+   "visual design",
+   "marketing",
+   "b2b",
+   "Figma"
+  ],
+  "c": [
+   "Design gráfico",
+   "Publicidade",
+   "Web design"
+  ],
+  "im": [
+   "gads-1",
+   "gads-2",
+   "gads-3",
+   "gads-4",
+   "gads-5"
+  ]
+ },
+ "blog": {
+  "t": "Mercado CNA | Agribusiness Blog Design, UI/UX",
+  "x": "A blog layout for Mercado CNA, an agribusiness marketplace. Big photos and short cards in the list, comfortable reading in the article, and a simple menu on mobile.\n\nPT: Layout do blog do Mercado CNA, com lista de posts, página de artigo e versão para celular.\n\nWhat makes you read a post until the end? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Blog design for Mercado CNA, an agribusiness marketplace: list, article and mobile. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "blog",
+   "Web Design",
+   "agribusiness",
+   "responsive",
+   "editorial",
+   "Website",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "blog-1",
+   "blog-2",
+   "blog-3"
+  ]
+ },
+ "sign": {
+  "t": "B2Brazil Email Signature | Visual Design",
+  "x": "A small piece that people see every day. Four email signature layouts for the B2Brazil team, with and without a photo. The contact details shown are fictional.\n\nPT: Quatro modelos de assinatura de e-mail para a equipe da B2Brazil, com e sem foto. Os dados de contato são fictícios.\n\nWith or without a photo? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Four email signature layouts for the B2Brazil team. Visual design in Figma.",
+  "g": [
+   "email signature",
+   "graphic design",
+   "visual design",
+   "branding",
+   "stationery",
+   "corporate",
+   "b2b",
+   "layout",
+   "Figma",
+   "email design"
+  ],
+  "c": [
+   "Design gráfico",
+   "Marca",
+   "Web design"
+  ],
+  "im": [
+   "sign-1"
+  ]
+ },
+ "adban": {
+  "t": "B2Brazil Ad Banners | Seasonal Campaigns, Visual Design",
+  "x": "Banners for B2Brazil: Black Friday, New Year, Chinese New Year, Carnival, Consumer Week, fairs and services. The seasonal campaigns come in three sizes, from the modal to the slim bar at the top of the page.\n\nPT: Banners de campanhas sazonais e de serviços da B2Brazil, em vários formatos.\n\nWhich campaign is your favorite? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Seasonal campaign and service banners for B2Brazil, in several sizes. Visual design in Figma.",
+  "g": [
+   "banner",
+   "ads",
+   "Advertising",
+   "campaign",
+   "Black Friday",
+   "graphic design",
+   "visual design",
+   "marketing",
+   "b2b",
+   "Figma"
+  ],
+  "c": [
+   "Design gráfico",
+   "Publicidade",
+   "Web design"
+  ],
+  "im": [
+   "adban-1",
+   "adban-2",
+   "adban-3",
+   "adban-4",
+   "adban-5",
+   "adban-6"
+  ]
+ }
+}
