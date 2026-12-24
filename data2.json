@@ -1,0 +1,82 @@
+{
+ "v2plans": {
+  "t": "B2Brazil Plans | Pricing Page, UI/UX",
+  "x": "A pricing page has one job: help people choose. This page for B2Brazil, a B2B marketplace, puts plans, credits and extra services in one place that is easy to compare.\n\nPT: Página de planos da B2Brazil, com as opções de assinatura, créditos e serviços apresentados de forma clara e comparável.\n\nWhat helps you most when you choose a plan? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Pricing page for B2Brazil, a B2B marketplace: plans, credits and extra services, easy to compare. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "pricing page",
+   "pricing",
+   "Web Design",
+   "SaaS",
+   "b2b",
+   "marketplace",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "v2plans-1",
+   "v2plans-2"
+  ]
+ },
+ "v2safepay": {
+  "t": "B2BSafePay | Landing Page for Secure B2B Payments",
+  "x": "Paying a company you have never met, in another country, takes trust. This landing page for B2BSafePay explains how the money is protected, how much it costs and what people usually ask.\n\nPT: Landing page do B2BSafePay, solução de pagamento seguro para negociações entre empresas.\n\nWhich section would make you trust this service? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "Landing page for B2BSafePay, a secure payment service for business deals. UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "landing page",
+   "Web Design",
+   "fintech",
+   "payment",
+   "b2b",
+   "Website",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "v2safepay-1"
+  ]
+ },
+ "v2header": {
+  "t": "B2Brazil New Header | Mega Menu Design, UI/UX",
+  "x": "B2Brazil has many products and services, and the menu has to make room for all of them. This project reorganizes the navigation with a mega menu for products and a panel for each service, plan and type of user.\n\nPT: Novo header e menu de navegação da B2Brazil, com a arquitetura de informação reorganizada.\n\nMega menu or simple list? Tell me in the comments!\n\nYou can open this and other files on my Figma Community: figma.com/@nstelluto",
+  "s": "New header and mega menu for the B2Brazil marketplace. Information architecture and UI/UX design in Figma.",
+  "g": [
+   "UI design",
+   "UX design",
+   "navigation",
+   "menu",
+   "mega menu",
+   "information architecture",
+   "Web Design",
+   "b2b",
+   "Figma",
+   "product design"
+  ],
+  "c": [
+   "Interface e exp. do usuário",
+   "Web design",
+   "Design de interações"
+  ],
+  "im": [
+   "v2header-1",
+   "v2header-2",
+   "v2header-3",
+   "v2header-4",
+   "v2header-5"
+  ]
+ }
+}
